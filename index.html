@@ -191,7 +191,7 @@
 
     .dash-2col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
 
-    /* Practice Card */
+    /* Practice & Voice Box */
     .filter-bar {
       display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; align-items: center;
     }
@@ -207,6 +207,38 @@
       margin-bottom: 18px;
     }
     .q-title { font-size: 20px; font-weight: 700; line-height: 1.45; margin-bottom: 18px; }
+
+    .voice-panel {
+      margin: 16px 0;
+      padding: 15px 16px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .voice-controls {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px;
+    }
+    .rec-indicator {
+      font-size: 13px; font-weight: 600; color: var(--danger);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .transcript-area {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+    }
+    .audio-player {
+      width: 100%;
+      height: 36px;
+      margin-top: 10px;
+    }
 
     .reveal-box {
       margin-top: 16px; padding: 16px 18px; border-radius: 12px;
@@ -266,6 +298,15 @@
       font-family: inherit; font-size: 14px;
     }
 
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 90;
+      background: var(--text); color: var(--surface);
+      padding: 11px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
+      box-shadow: var(--shadow); opacity: 0; transform: translateY(8px);
+      transition: all 0.2s; pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
     .hidden { display: none !important; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
@@ -288,6 +329,7 @@
     <button class="btn btn-sm" id="themeToggleMobile">🌓</button>
   </div>
   <div class="overlay" id="sidebarOverlay"></div>
+  <div class="toast" id="toastBox"></div>
 
   <div class="app-shell">
     <!-- Sidebar -->
@@ -394,7 +436,7 @@
         <div class="page-header">
           <div>
             <h2 class="page-title">Luyện tập từng câu hỏi</h2>
-            <p class="page-sub">Đọc câu hỏi → Tự trình bày thành tiếng → Đối chiếu dàn ý & trả lời câu hỏi xoáy</p>
+            <p class="page-sub">Ghi âm phần nói → Tự nghe lại hoặc chuyển thành chữ → Gửi cho tôi chấm sát ý</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-sm" id="shufflePracticeBtn">🔀 Xáo trộn</button>
@@ -426,6 +468,20 @@
           </div>
 
           <div class="q-title" id="pracQuestion">Đang tải câu hỏi...</div>
+
+          <!-- Ghi âm & Chuyển giọng nói thành chữ -->
+          <div class="voice-panel">
+            <div class="voice-controls">
+              <button class="btn btn-danger btn-sm" id="recStartBtn">🎙️ Bắt đầu ghi âm</button>
+              <button class="btn btn-sm" id="recStopBtn" disabled>⏹️ Dừng ghi âm</button>
+              <button class="btn btn-sm" id="speechToTextBtn">🗣️ Nói thành chữ (vi-VN)</button>
+              <button class="btn btn-purple btn-sm" id="copyForCheckBtn">📋 Copy bài trả lời để gửi AI chấm</button>
+              <a class="btn btn-sm hidden" id="downloadAudioBtn" download="cau-tra-loi-van-dap.webm">💾 Tải file âm thanh</a>
+              <span class="rec-indicator hidden" id="recStatus">● Đang ghi âm... <span id="recTimer">00:00</span></span>
+            </div>
+            <textarea id="spokenTranscript" class="transcript-area" placeholder="Bấm 'Nói thành chữ' để tự ghi lại lời nói của bạn, hoặc tự gõ nhanh những ý bạn vừa trình bày miệng để gửi qua chat cho tôi chấm sát ý..."></textarea>
+            <audio id="recordedAudioPlayer" class="audio-player hidden" controls></audio>
+          </div>
 
           <div style="display:flex;flex-wrap:wrap;gap:10px;">
             <button class="btn btn-sm" id="toggleKeywordsBtn">💡 Hiện gợi ý từ khóa</button>
@@ -478,7 +534,7 @@
         <div class="page-header">
           <div>
             <h2 class="page-title">Mô phỏng phòng thi vấn đáp</h2>
-            <p class="page-sub">Bốc ngẫu nhiên không trùng lặp • Bấm giờ suy nghĩ & trả lời • Khóa đáp án trước khi nói xong</p>
+            <p class="page-sub">Bốc ngẫu nhiên không trùng lặp • Ghi âm / Nói thành chữ • Khóa đáp án trước khi nói xong</p>
           </div>
         </div>
 
@@ -522,9 +578,22 @@
           <div class="q-title" id="examQuestionText"></div>
 
           <div id="examBeforeFinish">
-            <div style="padding:16px;border-radius:12px;background:var(--primary-soft);color:var(--primary);font-size:14px;margin-bottom:16px;">
-              🎙️ <strong>Hãy trình bày câu trả lời thành lời ngay bây giờ.</strong> Đáp án được khóa để mô phỏng đúng áp lực phòng thi.
+            <div style="padding:14px 16px;border-radius:12px;background:var(--primary-soft);color:var(--primary);font-size:14px;margin-bottom:14px;">
+              🎙️ <strong>Hãy trình bày câu trả lời thành lời ngay bây giờ.</strong> Bạn có thể ghi âm hoặc chuyển thành chữ để gửi AI chấm sát ý.
             </div>
+
+            <div class="voice-panel" style="margin-top:0;">
+              <div class="voice-controls">
+                <button class="btn btn-danger btn-sm" id="examRecStartBtn">🎙️ Ghi âm</button>
+                <button class="btn btn-sm" id="examRecStopBtn" disabled>⏹️ Dừng</button>
+                <button class="btn btn-sm" id="examSpeechBtn">🗣️ Nói thành chữ</button>
+                <button class="btn btn-purple btn-sm" id="examCopyBtn">📋 Copy để gửi AI chấm</button>
+                <span class="rec-indicator hidden" id="examRecStatus">● Đang ghi âm... <span id="examRecTimer">00:00</span></span>
+              </div>
+              <textarea id="examTranscript" class="transcript-area" style="min-height:64px;" placeholder="Nội dung bạn nói sẽ hiện tại đây..."></textarea>
+              <audio id="examAudioPlayer" class="audio-player hidden" controls></audio>
+            </div>
+
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <button class="btn btn-sm" id="examHintBtn">💡 Xin giám khảo gợi ý từ khóa</button>
               <button class="btn btn-primary" id="finishAnswerBtn">✅ Tôi đã trả lời xong — Mở đối chiếu</button>
@@ -595,7 +664,7 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-primary" id="openAddQModalBtn">+ Thêm câu hỏi</button>
-            <button class="btn" id="openImportModalBtn2">📄 Nhập đề cương mới (TXT/DOCX/PDF/Dán)</button>
+            <button class="btn" id="openImportModalBtn2">📄 Nhập đề cương mới (TXT/MD/JSON/Dán)</button>
           </div>
         </div>
 
@@ -707,7 +776,6 @@ const DEFAULT_DECK = {
   id: "vsv-virus-2026",
   name: "Vi sinh vật và Virus (Sư phạm Sinh học)",
   questions: [
-    // CHƯƠNG I
     {
       id: "q1",
       chapter: "A.I. Tổng quan về vi sinh vật",
@@ -762,7 +830,7 @@ const DEFAULT_DECK = {
         "Hệ thống 3 lãnh giới (Carl Woese, 1977/1990): Dựa trên trình tự gen 16S/18S rRNA chia thành Bacteria, Archaea và Eukarya.",
         "Lý do tách Archaea: Dù có cấu trúc nhân sơ nhưng thành tế bào không chứa peptidoglycan, màng lipid liên kết ether và bộ máy phiên mã/dịch mã giống sinh vật nhân thực."
       ],
-      answer: "• Hệ thống 5 giới (Robert Whittaker, 1969): Dựa trên cấu trúc tế bào và kiểu dinh dưỡng gồm Monera (Khởi sinh), Protista (Nguyên sinh), Fungi (Nấm), Plantae (Thực vật) và Animalia (Động vật). Hạn chế lớn là gộp chung Vi khuẩn thật và Cổ khuẩn vào giới Monera dù khác biệt sâu sắc ở mức phân tử.\n• Hệ thống 3 lãnh giới (Carl Woese, 1977–1990): Dựa trên phân tích trình tự gen rRNA tiểu phần nhỏ (16S rRNA ở nhân sơ và 18S rRNA ở nhân thực), chia sinh giới thành 3 miền (Domain): Bacteria (Vi khuẩn thật), Archaea (Cổ khuẩn) và Eukarya (Sinh vật nhân thực).\n• Cơ sở tách Archaea: Tuy mang hình thái nhân sơ nhưng Archaea không có peptidoglycan ở thành tế bào, lipid màng là liên kết ether và hệ thống sao chép, phiên mã, dịch mã lại giống sinh vật nhân thực.",
+      answer: "• Hệ thống 5 giới (Robert Whittaker, 1969): Dựa trên cấu trúc tế bào và kiểu dinh dưỡng gồm Monera (Khởi sinh), Protista (Nguyên sinh), Fungi (Nấm), Plantae (Thực vật) và Animalia (Động vật). Hạn chế lớn là gộp chung Vi khuẩn thật và Cổ khuẩn vào giới Monera dù khác biệt sâu sắc ở mức phân tử.\n• Hệ thống 3 lãnh giới (Carl Woese, 1977–1990): Dựa trên phân tích trình tự gen rRNA tiểu phần nhỏ (16S rRNA ở nhân sơ và 18S rRNA ở nhân thực), chia sinh giới thành 3 lãnh giới (Domain): Bacteria (Vi khuẩn thật), Archaea (Cổ khuẩn) và Eukarya (Sinh vật nhân thực).\n• Cơ sở tách Archaea: Tuy mang hình thái nhân sơ nhưng Archaea không có peptidoglycan ở thành tế bào, lipid màng là liên kết ether và hệ thống sao chép, phiên mã, dịch mã lại giống sinh vật nhân thực.",
       followups: [
         "Tại sao Carl Woese lại chọn gen 16S rRNA làm 'đồng hồ phân tử' để phân loại tiến hóa?",
         "Nguyên tắc viết danh pháp hai phần của vi sinh vật gồm những quy tắc nào?"
@@ -792,8 +860,6 @@ const DEFAULT_DECK = {
         "Nhầm lẫn người đầu tiên quan sát thấy vi khuẩn là Robert Hooke thay vì Leeuwenhoek."
       ]
     },
-
-    // CHƯƠNG II
     {
       id: "q5",
       chapter: "B.II. Vi khuẩn và cổ khuẩn",
@@ -900,8 +966,6 @@ const DEFAULT_DECK = {
         "Xếp xạ khuẩn vào nhóm Vi nấm do có dạng sợi và sinh sản bằng bào tử."
       ]
     },
-
-    // CHƯƠNG III
     {
       id: "q10",
       chapter: "B.III. Vi nấm",
@@ -964,8 +1028,6 @@ const DEFAULT_DECK = {
         "Nhầm số lượng bào tử điển hình: Bào tử túi thường 8 bào tử nằm trong túi; bào tử đảm thường 4 bào tử mọc ngoài đảm."
       ]
     },
-
-    // CHƯƠNG IV
     {
       id: "q13",
       chapter: "B.IV. Vi tảo",
@@ -1007,8 +1069,6 @@ const DEFAULT_DECK = {
         "Cho rằng tảo nở hoa gây chết cá trực tiếp do tảo hút hết oxy ban ngày (thực tế là do tảo chết đi bị vi khuẩn phân hủy tiêu thụ hết oxy hòa tan, kết hợp tảo hô hấp ban đêm)."
       ]
     },
-
-    // CHƯƠNG V
     {
       id: "q15",
       chapter: "B.V. Động vật nguyên sinh",
@@ -1050,8 +1110,6 @@ const DEFAULT_DECK = {
         "Nhầm vật trung gian truyền bệnh sốt rét (muỗi Anopheles) với sốt xuất huyết Dengue (muỗi Aedes)."
       ]
     },
-
-    // CHƯƠNG VI
     {
       id: "q17",
       chapter: "C.VI. Dinh dưỡng và chuyển hóa",
@@ -1092,8 +1150,6 @@ const DEFAULT_DECK = {
         "Đánh đồng hô hấp kỵ khí với lên men (quên rằng hô hấp kỵ khí vẫn có chuỗi chuyền electron và dùng chất nhận e- vô cơ ngoại sinh)."
       ]
     },
-
-    // CHƯƠNG VII
     {
       id: "q19",
       chapter: "C.VII. Sinh trưởng và các yếu tố ảnh hưởng",
@@ -1136,8 +1192,6 @@ const DEFAULT_DECK = {
         "Cho rằng đo độ đục OD600 chỉ đo được các tế bào vi khuẩn còn sống."
       ]
     },
-
-    // CHƯƠNG VIII
     {
       id: "q21",
       chapter: "D.VIII. Đại cương, cấu trúc và phân loại virus",
@@ -1196,8 +1250,6 @@ const DEFAULT_DECK = {
         "Đảo lộn thứ tự nhóm IV (+ssRNA) và nhóm V (-ssRNA) hoặc quên nhóm VII (dsDNA-RT)."
       ]
     },
-
-    // CHƯƠNG IX
     {
       id: "q24",
       chapter: "D.IX. Cơ chế nhân lên, gây bệnh và vai trò của virus",
@@ -1227,7 +1279,7 @@ const DEFAULT_DECK = {
       outline: [
         "HIV: Màng bọc, gai gp120/gp41 gắn thụ thể CD4 + CCR5/CXCR4; 2 bản sao +ssRNA; dùng enzyme phiên mã ngược & integrase gắn provirus vào DNA tế bào lympho T CD4.",
         "HBV: Màng bọc HBsAg, bộ gen rcDNA (dsDNA không hoàn chỉnh 3,2 kb); vào nhân sửa thành cccDNA → phiên mã pgRNA → phiên mã ngược thành DNA mới; gây viêm gan, xơ gan, ung thư gan.",
-        "Virus cúm A: Màng bọc có gai HA (bám acid sialic) và NA (giải phóng virus); bộ gen -ssRNA gồm 8 đoạn phân đoạn; nhân lên trong nhân tế bào.",
+        "Virus cúm A: Màng bọc có gai HA (bám acid sialic) và NA (giải phóng virus mới); bộ gen -ssRNA gồm 8 đoạn phân đoạn; nhân lên trong nhân tế bào.",
         "SARS-CoV-2: Màng bọc, gai S gắn thụ thể ACE2; bộ gen +ssRNA không phân đoạn (~30 kb); nhân lên trong tế bào chất qua RdRp."
       ],
       answer: "• 1. HIV (Retrovirus): Màng bọc có gai gp120 (gắn thụ thể CD4 và đồng thụ thể CCR5/CXCR4) và gp41 (hòa màng); bộ gen gồm 2 bản sao +ssRNA. Enzyme phiên mã ngược tạo DNA, integrase tích hợp vào DNA tế bào T CD4 gây suy giảm miễn dịch (AIDS). Lây qua máu, tình dục, mẹ sang con. Phòng ngừa: tình dục an toàn, không dùng chung kim tiêm, PrEP/PEP, điều trị ARV.\n• 2. HBV (Viêm gan B): Màng bọc mang kháng nguyên HBsAg, lõi HBcAg; bộ gen DNA vòng mạch kép không hoàn chỉnh (rcDNA ~3,2 kb). Trong nhân tế bào gan tạo khuôn bền vững cccDNA, phiên mã ra pgRNA rồi dùng enzyme phiên mã ngược tạo DNA mới. Lây qua máu, tình dục, mẹ sang con. Phòng ngừa: tiêm vaccine HBV (đặc biệt mũi sơ sinh trong 24h).\n• 3. Virus cúm A: Màng bọc có gai HA (bám thụ thể acid sialic) và NA (cắt liên kết giải phóng virus mới); bộ gen -ssRNA gồm 8 đoạn (dễ tái tổ hợp tạo biến chủng mới); sao chép trong nhân tế bào. Lây qua đường hô hấp.\n• 4. SARS-CoV-2: Màng bọc có gai S gắn thụ thể ACE2; bộ gen +ssRNA không phân đoạn (~30 kb), dịch mã ngay tạo RdRp trong tế bào chất để nhân lên. Lây qua giọt bắn/khí dung hô hấp.",
@@ -1261,8 +1313,6 @@ const DEFAULT_DECK = {
         "Nhầm Rotavirus có màng bọc lipid (Rotavirus là virus trần nên cồn 70 độ kém hiệu quả hơn rửa tay xà phòng và nước)."
       ]
     },
-
-    // CHƯƠNG X
     {
       id: "q27",
       chapter: "E.X. Sự phân bố vi sinh vật trong tự nhiên",
@@ -1303,8 +1353,6 @@ const DEFAULT_DECK = {
         "Nói vi sinh vật sinh sản mạnh mẽ trong không khí ẩm."
       ]
     },
-
-    // CHƯƠNG XI
     {
       id: "q29",
       chapter: "E.XI. Các chu trình sinh địa hóa",
@@ -1374,6 +1422,14 @@ let onlyFavMode = false;
 let examSession = null;
 let examTimerInterval = null;
 
+// Recorder & Speech Recognition state
+let mediaRecorder = null;
+let audioChunks = [];
+let recInterval = null;
+let recSeconds = 0;
+let activeRecTarget = null; // 'prac' | 'exam'
+let speechRecognition = null;
+
 function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
@@ -1385,7 +1441,7 @@ function loadState() {
     theme: "light",
     activeDeckId: DEFAULT_DECK.id,
     decks: [JSON.parse(JSON.stringify(DEFAULT_DECK))],
-    progress: {}, // { [qId]: { status: 'mastered'|'review'|'unlearned', fav: boolean } }
+    progress: {},
     examHistory: []
   };
 }
@@ -1405,8 +1461,162 @@ function getQMeta(qId) {
   return appState.progress[qId];
 }
 
+function showToast(msg) {
+  const el = document.getElementById("toastBox");
+  el.textContent = msg;
+  el.classList.add("show");
+  setTimeout(() => el.classList.remove("show"), 2600);
+}
+
 /* =========================================================================
-   3. GIAO DIỆN & ĐIỀU HƯỚNG
+   3. GHI ÂM (MEDIARECORDER), CHUYỂN GIỌNG NÓI THÀNH CHỮ & COPY CHẤM BÀI
+   ========================================================================= */
+async function startRecording(target) {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    alert("Trình duyệt hiện tại không hỗ trợ ghi âm trực tiếp.");
+    return;
+  }
+  if (mediaRecorder && mediaRecorder.state === "recording") {
+    stopRecording();
+  }
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    activeRecTarget = target;
+    const mimeType = MediaRecorder.isTypeSupported("audio/webm") ? "audio/webm" : "";
+    mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+
+    mediaRecorder.ondataavailable = (ev) => {
+      if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
+    };
+
+    mediaRecorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
+      const url = URL.createObjectURL(blob);
+
+      if (activeRecTarget === "prac") {
+        const player = document.getElementById("recordedAudioPlayer");
+        player.src = url;
+        player.classList.remove("hidden");
+        const dlBtn = document.getElementById("downloadAudioBtn");
+        dlBtn.href = url;
+        dlBtn.classList.remove("hidden");
+      } else if (activeRecTarget === "exam") {
+        const player = document.getElementById("examAudioPlayer");
+        player.src = url;
+        player.classList.remove("hidden");
+      }
+      showToast("Đã lưu bản ghi âm! Bạn có thể bấm nghe lại.");
+    };
+
+    mediaRecorder.start();
+    recSeconds = 0;
+
+    const isPrac = target === "prac";
+    document.getElementById(isPrac ? "recStartBtn" : "examRecStartBtn").disabled = true;
+    document.getElementById(isPrac ? "recStopBtn" : "examRecStopBtn").disabled = false;
+    const statusEl = document.getElementById(isPrac ? "recStatus" : "examRecStatus");
+    const timerEl = document.getElementById(isPrac ? "recTimer" : "examRecTimer");
+    statusEl.classList.remove("hidden");
+    timerEl.textContent = "00:00";
+
+    recInterval = setInterval(() => {
+      recSeconds++;
+      const m = String(Math.floor(recSeconds / 60)).padStart(2, "0");
+      const s = String(recSeconds % 60).padStart(2, "0");
+      timerEl.textContent = `${m}:${s}`;
+    }, 1000);
+  } catch (err) {
+    alert("Không thể mở micro. Hãy kiểm tra quyền truy cập Microphone trên trình duyệt.");
+  }
+}
+
+function stopRecording() {
+  clearInterval(recInterval);
+  if (mediaRecorder && mediaRecorder.state !== "inactive") {
+    mediaRecorder.stop();
+  }
+  document.getElementById("recStartBtn").disabled = false;
+  document.getElementById("recStopBtn").disabled = true;
+  document.getElementById("examRecStartBtn").disabled = false;
+  document.getElementById("examRecStopBtn").disabled = true;
+  document.getElementById("recStatus").classList.add("hidden");
+  document.getElementById("examRecStatus").classList.add("hidden");
+}
+
+function startSpeechToText(textareaId) {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    alert("Trình duyệt này chưa hỗ trợ nhận diện giọng nói tự động. Bạn vẫn có thể bấm Ghi âm để tự nghe lại và gõ nhanh ý trả lời vào ô bên dưới.");
+    return;
+  }
+
+  if (speechRecognition) {
+    try { speechRecognition.stop(); } catch (e) {}
+  }
+
+  const rec = new SpeechRec();
+  rec.lang = "vi-VN";
+  rec.interimResults = true;
+  rec.continuous = false;
+  speechRecognition = rec;
+
+  const ta = document.getElementById(textareaId);
+  const baseText = ta.value ? ta.value.trim() + " " : "";
+
+  rec.onresult = (event) => {
+    let interim = "";
+    let finalStr = "";
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const txt = event.results[i][0].transcript;
+      if (event.results[i].isFinal) finalStr += txt;
+      else interim += txt;
+    }
+    ta.value = baseText + finalStr + interim;
+  };
+
+  rec.onerror = () => {
+    showToast("Không nhận diện được giọng nói, thử lại hoặc gõ trực tiếp nhé.");
+  };
+
+  rec.start();
+  showToast("Đang nghe tiếng Việt (vi-VN)... Hãy nói câu trả lời của bạn.");
+}
+
+function buildCheckPayload(questionObj, userText) {
+  const cleanAnswer = (userText || "").trim() || "(Chưa ghi chữ — tôi đã trả lời miệng / cần bạn đối chiếu theo dàn ý và đáp án chuẩn)";
+  return [
+    "Chấm giúp tôi câu trả lời vấn đáp sau có sát ý và đúng kiến thức đề cương chưa:",
+    "",
+    `[Chương]: ${questionObj.chapter}`,
+    `[Câu hỏi]: ${questionObj.question}`,
+    `[Phần tôi trả lời]: ${cleanAnswer}`,
+    "",
+    `[Từ khóa gợi ý]: ${(questionObj.keywords || []).join(", ")}`,
+    `[Đáp án tham khảo trong đề cương]: ${questionObj.answer}`
+  ].join("\n");
+}
+
+async function copyPayloadForAI(questionObj, userText) {
+  const payload = buildCheckPayload(questionObj, userText);
+  try {
+    await navigator.clipboard.writeText(payload);
+    showToast("Đã copy câu hỏi + bài trả lời! Dán sang chat để tôi chấm sát ý.");
+  } catch (e) {
+    const temp = document.createElement("textarea");
+    temp.value = payload;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand("copy");
+    document.body.removeChild(temp);
+    showToast("Đã copy! Dán sang chat để tôi chấm sát ý.");
+  }
+}
+
+/* =========================================================================
+   4. GIAO DIỆN & ĐIỀU HƯỚNG
    ========================================================================= */
 function applyTheme() {
   document.documentElement.setAttribute("data-theme", appState.theme);
@@ -1426,7 +1636,6 @@ function switchTab(tabName) {
     btn.classList.toggle("active", btn.dataset.tab === tabName);
   });
 
-  // Đóng sidebar mobile nếu đang mở
   document.getElementById("sidebar").classList.remove("open");
   document.getElementById("sidebarOverlay").classList.remove("show");
 
@@ -1460,7 +1669,7 @@ function populateChapterSelects() {
 }
 
 /* =========================================================================
-   4. DASHBOARD TIẾN ĐỘ
+   5. DASHBOARD TIẾN ĐỘ
    ========================================================================= */
 function renderDashboard() {
   const deck = getActiveDeck();
@@ -1496,7 +1705,6 @@ function renderDashboard() {
     document.getElementById("barUnlearned").style.width = (unlearned / total * 100) + "%";
   }
 
-  // Chủ đề còn yếu
   const weakChapters = Object.entries(chapterStats)
     .filter(([, s]) => s.weak > 0)
     .sort((a, b) => (b[1].weak / b[1].total) - (a[1].weak / a[1].total))
@@ -1514,7 +1722,6 @@ function renderDashboard() {
     `).join("");
   }
 
-  // Lịch sử thi thử
   const histEl = document.getElementById("examHistoryList");
   if (appState.examHistory.length === 0) {
     histEl.innerHTML = `<p>Chưa có lượt thi thử nào. Hãy vào mục <strong>Mô phỏng thi vấn đáp</strong> để kiểm tra phản xạ!</p>`;
@@ -1532,7 +1739,7 @@ function renderDashboard() {
 }
 
 /* =========================================================================
-   5. CHẾ ĐỘ LUYỆN TẬP TỪNG CÂU
+   6. CHẾ ĐỘ LUYỆN TẬP TỪNG CÂU
    ========================================================================= */
 function buildPracticePool(keepOrder = false) {
   const deck = getActiveDeck();
@@ -1565,8 +1772,11 @@ function hidePracticeReveals() {
 
 function renderPracticeQuestion() {
   hidePracticeReveals();
-  const counterEl = document.getElementById("pracCounter");
+  document.getElementById("spokenTranscript").value = "";
+  document.getElementById("recordedAudioPlayer").classList.add("hidden");
+  document.getElementById("downloadAudioBtn").classList.add("hidden");
 
+  const counterEl = document.getElementById("pracCounter");
   if (practicePool.length === 0) {
     counterEl.textContent = "Câu 0 / 0";
     document.getElementById("pracQuestion").textContent = "Không có câu hỏi nào phù hợp với bộ lọc hiện tại.";
@@ -1586,33 +1796,28 @@ function renderPracticeQuestion() {
   document.getElementById("pracFavBtn").textContent = meta.fav ? "⭐ Đã yêu thích" : "☆ Yêu thích";
   document.getElementById("pracQuestion").textContent = q.question;
 
-  // Keywords
   document.getElementById("pracKeywords").innerHTML = (q.keywords || [])
     .map(k => `<span class="kw-chip">${escapeHtml(k)}</span>`).join("");
 
-  // Outline
   document.getElementById("pracOutline").innerHTML = (q.outline || [])
     .map(o => `<li>${escapeHtml(o)}</li>`).join("");
 
-  // Answer & Mistakes
   document.getElementById("pracAnswer").textContent = q.answer || "";
   document.getElementById("pracMistakes").innerHTML = (q.mistakes && q.mistakes.length)
     ? q.mistakes.map(m => `<li>${escapeHtml(m)}</li>`).join("")
     : "<li>Trình bày đúng trọng tâm, tránh nói lan man lạc đề.</li>";
 
-  // Followups
   document.getElementById("pracFollowups").innerHTML = (q.followups && q.followups.length)
     ? q.followups.map(f => `<li><strong>Giám khảo:</strong> "${escapeHtml(f)}"</li>`).join("")
     : "<li>Bạn có thể lấy một ví dụ thực tiễn minh họa cho nội dung trên không?</li>";
 
-  // Highlight active status button
   document.querySelectorAll("#practiceCard [data-status]").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.status === meta.status);
   });
 }
 
 /* =========================================================================
-   6. MÔ PHỎNG THI VẤN ĐÁP (CÓ ĐỒNG HỒ & TỰ CHẤM)
+   7. MÔ PHỎNG THI VẤN ĐÁP
    ========================================================================= */
 function populateExamChapters() {
   populateChapterSelects();
@@ -1631,7 +1836,6 @@ function startExam() {
     return;
   }
 
-  // Xáo trộn Fisher-Yates không lặp
   const shuffled = [...candidates];
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -1645,7 +1849,7 @@ function startExam() {
     idx: 0,
     timePerQ,
     includeFollowup,
-    results: [] // { q, score }
+    results: []
   };
 
   document.getElementById("examSetupCard").classList.add("hidden");
@@ -1657,6 +1861,10 @@ function startExam() {
 
 function renderExamStep() {
   clearInterval(examTimerInterval);
+  stopRecording();
+  document.getElementById("examTranscript").value = "";
+  document.getElementById("examAudioPlayer").classList.add("hidden");
+
   const q = examSession.questions[examSession.idx];
   const diffInfo = DIFF_LABELS[q.difficulty] || DIFF_LABELS.basic;
 
@@ -1668,7 +1876,6 @@ function renderExamStep() {
   document.getElementById("examChapterLabel").textContent = q.chapter;
   document.getElementById("examQuestionText").textContent = q.question;
 
-  // Khóa đáp án trước khi trả lời
   document.getElementById("examBeforeFinish").classList.remove("hidden");
   document.getElementById("examHintBox").classList.add("hidden");
   document.getElementById("examAfterFinish").classList.add("hidden");
@@ -1688,7 +1895,6 @@ function renderExamStep() {
     fuSec.classList.add("hidden");
   }
 
-  // Bắt đầu đếm ngược
   let remaining = examSession.timePerQ;
   updateTimerDisplay(remaining);
   examTimerInterval = setInterval(() => {
@@ -1711,6 +1917,7 @@ function updateTimerDisplay(sec) {
 
 function revealExamAnswer() {
   clearInterval(examTimerInterval);
+  stopRecording();
   document.getElementById("examBeforeFinish").classList.add("hidden");
   document.getElementById("examAfterFinish").classList.remove("hidden");
 }
@@ -1719,7 +1926,6 @@ function gradeExamQuestion(score) {
   const q = examSession.questions[examSession.idx];
   examSession.results.push({ q, score });
 
-  // Tự động cập nhật trạng thái học tập dựa trên điểm thi
   const meta = getQMeta(q.id);
   if (score === 2) meta.status = "mastered";
   else if (score === 1) meta.status = "review";
@@ -1736,6 +1942,7 @@ function gradeExamQuestion(score) {
 
 function finishExamSession() {
   clearInterval(examTimerInterval);
+  stopRecording();
   document.getElementById("examActiveCard").classList.add("hidden");
   document.getElementById("examResultCard").classList.remove("hidden");
 
@@ -1759,7 +1966,6 @@ function finishExamSession() {
     `;
   }).join("");
 
-  // Lưu lịch sử
   appState.examHistory.unshift({
     deckName: getActiveDeck().name,
     date: new Date().toLocaleString("vi-VN"),
@@ -1773,13 +1979,14 @@ function finishExamSession() {
 
 function resetExamUI() {
   clearInterval(examTimerInterval);
+  stopRecording();
   document.getElementById("examActiveCard").classList.add("hidden");
   document.getElementById("examResultCard").classList.add("hidden");
   document.getElementById("examSetupCard").classList.remove("hidden");
 }
 
 /* =========================================================================
-   7. LUYỆN CÂU HỎI KHÓ THEO NHÓM
+   8. LUYỆN CÂU HỎI KHÓ THEO NHÓM
    ========================================================================= */
 function renderHardSection(selectedDiff = "all") {
   const deck = getActiveDeck();
@@ -1832,7 +2039,7 @@ function jumpToPractice(qId) {
 }
 
 /* =========================================================================
-   8. NGÂN HÀNG CÂU HỎI & THÊM/SỬA/XÓA/NHẬP ĐỀ CƯƠNG
+   9. NGÂN HÀNG CÂU HỎI & THÊM/SỬA/XÓA/NHẬP ĐỀ CƯƠNG
    ========================================================================= */
 function renderBank() {
   const deck = getActiveDeck();
@@ -1944,9 +2151,6 @@ function deleteQuestion(qId) {
   renderBank();
 }
 
-/* =========================================================================
-   9. BỘ PHÂN TÍCH ĐỀ CƯƠNG TỰ ĐỘNG KHI NHẬP FILE/VĂN BẢN MỚI
-   ========================================================================= */
 function parseRawSyllabus(deckName, rawText) {
   const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   let currentChapter = "Chương 1. Nội dung trọng tâm";
@@ -2033,12 +2237,10 @@ document.addEventListener("DOMContentLoaded", () => {
   populateChapterSelects();
   renderDashboard();
 
-  // Navigation
   document.querySelectorAll(".nav-btn").forEach(btn => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
   });
 
-  // Mobile sidebar
   document.getElementById("menuToggle").addEventListener("click", () => {
     document.getElementById("sidebar").classList.add("open");
     document.getElementById("sidebarOverlay").classList.add("show");
@@ -2048,16 +2250,32 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("sidebarOverlay").classList.remove("show");
   });
 
-  // Theme
   document.getElementById("themeToggle").addEventListener("click", toggleTheme);
   document.getElementById("themeToggleMobile").addEventListener("click", toggleTheme);
 
-  // Switch Deck
   document.getElementById("deckSelector").addEventListener("change", (e) => {
     appState.activeDeckId = e.target.value;
     saveState();
     populateChapterSelects();
     renderDashboard();
+  });
+
+  // Voice & Copy events (Practice)
+  document.getElementById("recStartBtn").addEventListener("click", () => startRecording("prac"));
+  document.getElementById("recStopBtn").addEventListener("click", stopRecording);
+  document.getElementById("speechToTextBtn").addEventListener("click", () => startSpeechToText("spokenTranscript"));
+  document.getElementById("copyForCheckBtn").addEventListener("click", () => {
+    if (!practicePool.length) return;
+    copyPayloadForAI(practicePool[practiceIdx], document.getElementById("spokenTranscript").value);
+  });
+
+  // Voice & Copy events (Exam)
+  document.getElementById("examRecStartBtn").addEventListener("click", () => startRecording("exam"));
+  document.getElementById("examRecStopBtn").addEventListener("click", stopRecording);
+  document.getElementById("examSpeechBtn").addEventListener("click", () => startSpeechToText("examTranscript"));
+  document.getElementById("examCopyBtn").addEventListener("click", () => {
+    if (!examSession || !examSession.questions[examSession.idx]) return;
+    copyPayloadForAI(examSession.questions[examSession.idx], document.getElementById("examTranscript").value);
   });
 
   // Practice controls
@@ -2178,14 +2396,13 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("processSyllabusBtn").addEventListener("click", () => {
-    const name = document.getElementById("newDeckName").value.trim() || "Đề cương mới";
+    const name = document.getElementById("newDeckName").value.trim() || "Đề cương mới nhập";
     const raw = document.getElementById("syllabusRawText").value.trim();
     if (!raw) {
       alert("Vui lòng chọn file hoặc dán nội dung đề cương!");
       return;
     }
 
-    // Nếu người dùng nhập file JSON đã xuất từ app
     try {
       const parsedJson = JSON.parse(raw);
       if (parsedJson && Array.isArray(parsedJson.questions)) {
