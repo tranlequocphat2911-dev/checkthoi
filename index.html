@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OralMaster — Luyện Thi Vấn Đáp Vi Sinh Vật & Virus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --purple: #7c3aed;
+      --purple-soft: #f3e8ff;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1a2540;
+      --border: #263452;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.16);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.16);
+      --shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s, color 0.25s;
+      min-height: 100vh;
+    }
+
+    /* Layout */
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 270px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 22px 16px;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      padding: 0 10px 20px; border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--purple));
+      color: #fff; display: grid; place-items: center;
+      font-weight: 700; font-size: 18px; flex-shrink: 0;
+    }
+    .brand h1 { font-size: 16px; font-weight: 700; line-height: 1.25; }
+    .brand span { font-size: 12px; color: var(--text-muted); display: block; }
+
+    .nav-list { list-style: none; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .nav-btn {
+      width: 100%; display: flex; align-items: center; gap: 12px;
+      padding: 11px 14px; border-radius: 11px; border: none;
+      background: transparent; color: var(--text-muted);
+      font-family: inherit; font-size: 14px; font-weight: 500;
+      cursor: pointer; text-align: left; transition: all 0.18s;
+    }
+    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .nav-btn.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border); padding-top: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .deck-select {
+      width: 100%; padding: 9px 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-family: inherit; font-size: 13px;
+    }
+
+    .main-area {
+      flex: 1; margin-left: 270px; padding: 24px 32px 60px;
+      max-width: 1220px;
+    }
+
+    .mobile-header {
+      display: none; align-items: center; justify-content: space-between;
+      padding: 14px 18px; background: var(--surface);
+      border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 30;
+    }
+    .overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 35;
+    }
+    .overlay.show { display: block; }
+
+    /* Typography & Cards */
+    .page-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; margin-bottom: 24px;
+    }
+    .page-title { font-size: 23px; font-weight: 700; }
+    .page-sub { font-size: 14px; color: var(--text-muted); margin-top: 2px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+      font-family: inherit; font-size: 14px; font-weight: 500;
+      cursor: pointer; transition: all 0.15s; text-decoration: none;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success-soft); color: var(--success); border-color: transparent; }
+    .btn-success.active, .btn-success:hover { background: var(--success); color: #fff; }
+    .btn-warning { background: var(--warning-soft); color: var(--warning); border-color: transparent; }
+    .btn-warning.active, .btn-warning:hover { background: var(--warning); color: #fff; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+    .btn-danger.active, .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-purple { background: var(--purple-soft); color: var(--purple); border-color: transparent; }
+    .btn-purple:hover { background: var(--purple); color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    }
+    .badge-chapter { background: var(--primary-soft); color: var(--primary); }
+    .badge-diff-basic { background: #e0f2fe; color: #0369a1; }
+    .badge-diff-deep { background: var(--purple-soft); color: var(--purple); }
+    .badge-diff-confuse { background: var(--warning-soft); color: var(--warning); }
+    .badge-diff-grill { background: var(--danger-soft); color: var(--danger); }
+    .badge-diff-exact { background: var(--success-soft); color: var(--success); }
+
+    /* Dashboard Grid */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 16px; margin-bottom: 22px;
+    }
+    .stat-card { padding: 18px; }
+    .stat-label { font-size: 13px; color: var(--text-muted); font-weight: 500; }
+    .stat-val { font-size: 28px; font-weight: 700; margin-top: 6px; }
+    .progress-bar-wrap {
+      height: 12px; background: var(--surface-2); border-radius: 99px;
+      overflow: hidden; display: flex; margin: 14px 0 8px; border: 1px solid var(--border);
+    }
+    .prog-seg { height: 100%; transition: width 0.4s ease; }
+
+    .dash-2col { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+
+    /* Practice Card */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; align-items: center;
+    }
+    .input, .select {
+      padding: 9px 13px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-family: inherit; font-size: 14px;
+    }
+    .input:focus, .select:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
+    .q-card-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .q-title { font-size: 20px; font-weight: 700; line-height: 1.45; margin-bottom: 18px; }
+
+    .reveal-box {
+      margin-top: 16px; padding: 16px 18px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      animation: fadeIn 0.2s ease;
+    }
+    .reveal-box h4 {
+      font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+    }
+    .kw-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .kw-chip {
+      padding: 5px 11px; border-radius: 8px; background: var(--primary-soft);
+      color: var(--primary); font-size: 13px; font-weight: 600;
+    }
+    .outline-list, .followup-list, .mistake-list { padding-left: 20px; }
+    .outline-list li, .followup-list li, .mistake-list li { margin-bottom: 6px; }
+    .answer-text { white-space: pre-line; font-size: 15px; }
+
+    .action-row {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;
+      padding-top: 18px; border-top: 1px solid var(--border);
+      justify-content: space-between; align-items: center;
+    }
+
+    /* Exam Simulator */
+    .timer-box {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 8px 16px; border-radius: 12px; font-weight: 700; font-size: 18px;
+      background: var(--warning-soft); color: var(--warning);
+    }
+    .timer-box.danger { background: var(--danger-soft); color: var(--danger); animation: pulse 1s infinite; }
+
+    /* Bank Table / Cards */
+    .bank-item {
+      padding: 16px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface); margin-bottom: 12px;
+    }
+    .bank-item-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      z-index: 60; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; width: 100%; max-width: 680px;
+      max-height: 90vh; overflow-y: auto; padding: 24px;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .form-group textarea, .form-group input, .form-group select {
+      width: 100%; padding: 9px 12px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-family: inherit; font-size: 14px;
+    }
+
+    .hidden { display: none !important; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
+
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-header { display: flex; }
+      .main-area { margin-left: 0; padding: 18px 16px 60px; }
+      .dash-2col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-header">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="btn btn-sm" id="menuToggle" aria-label="Mở menu">☰</button>
+      <strong>OralMaster VSV</strong>
+    </div>
+    <button class="btn btn-sm" id="themeToggleMobile">🌓</button>
+  </div>
+  <div class="overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-icon">VSV</div>
+        <div>
+          <h1>OralMaster</h1>
+          <span>Luyện thi vấn đáp thực chiến</span>
+        </div>
+      </div>
+
+      <ul class="nav-list">
+        <li><button class="nav-btn active" data-tab="dashboard">📊 Dashboard tiến độ</button></li>
+        <li><button class="nav-btn" data-tab="practice">🎙️ Luyện tập từng câu</button></li>
+        <li><button class="nav-btn" data-tab="exam">⏱️ Mô phỏng thi vấn đáp</button></li>
+        <li><button class="nav-btn" data-tab="hard">🔥 Luyện câu hỏi khó</button></li>
+        <li><button class="nav-btn" data-tab="bank">📚 Ngân hàng & Đề cương</button></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <label style="font-size:12px;color:var(--text-muted);font-weight:600;">BỘ ĐỀ CƯƠNG ĐANG HỌC</label>
+        <select id="deckSelector" class="deck-select"></select>
+        <div style="display:flex;gap:8px;margin-top:4px;">
+          <button class="btn btn-sm" style="flex:1;" id="themeToggle">🌓 Giao diện</button>
+          <button class="btn btn-sm" style="flex:1;" id="openImportModalBtn">+ Nhập đề</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-view">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Tổng quan tiến độ ôn thi</h2>
+            <p class="page-sub" id="dashDeckTitle">Học phần: Vi sinh vật và Virus</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="switchTab('exam')">⏱️ Bắt đầu thi thử ngay</button>
+            <button class="btn" id="exportDataBtn">⬇️ Xuất sao lưu</button>
+            <label class="btn" style="cursor:pointer;">
+              ⬆️ Nhập sao lưu
+              <input type="file" id="importBackupInput" accept=".json" class="hidden">
+            </label>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <div class="stat-label">Tổng số câu hỏi</div>
+            <div class="stat-val" id="statTotal">0</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">Đã thuộc vững</div>
+            <div class="stat-val" style="color:var(--success);" id="statMastered">0</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">Cần ôn lại</div>
+            <div class="stat-val" style="color:var(--warning);" id="statReview">0</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">Chưa thuộc / Chưa học</div>
+            <div class="stat-val" style="color:var(--danger);" id="statUnlearned">0</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">Tỷ lệ hoàn thành</div>
+            <div class="stat-val" style="color:var(--primary);" id="statRate">0%</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>Biểu đồ phân bổ mức độ ghi nhớ</strong>
+            <span style="font-size:13px;color:var(--text-muted);" id="progressCaption">0/0 câu đã học</span>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="prog-seg" id="barMastered" style="background:var(--success);width:0%"></div>
+            <div class="prog-seg" id="barReview" style="background:var(--warning);width:0%"></div>
+            <div class="prog-seg" id="barUnlearned" style="background:var(--danger);width:0%"></div>
+          </div>
+          <div style="display:flex;gap:18px;font-size:13px;color:var(--text-muted);flex-wrap:wrap;">
+            <span>🟢 Đã thuộc</span>
+            <span>🟠 Cần ôn lại</span>
+            <span>🔴 Chưa thuộc / Mới</span>
+          </div>
+        </div>
+
+        <div class="dash-2col">
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:12px;">⚠️ Các chương / chủ đề còn yếu</h3>
+            <div id="weakTopicsList" style="font-size:14px;color:var(--text-muted);">Chưa có dữ liệu.</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:12px;">📝 Lịch sử các lượt thi thử</h3>
+            <div id="examHistoryList" style="font-size:14px;color:var(--text-muted);">Chưa có lượt thi thử nào.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PRACTICE -->
+      <section id="tab-practice" class="tab-view hidden">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Luyện tập từng câu hỏi</h2>
+            <p class="page-sub">Đọc câu hỏi → Tự trình bày thành tiếng → Đối chiếu dàn ý & trả lời câu hỏi xoáy</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm" id="shufflePracticeBtn">🔀 Xáo trộn</button>
+            <button class="btn btn-sm" id="onlyWeakBtn">🎯 Chỉ câu chưa thuộc/ôn lại</button>
+            <button class="btn btn-sm" id="onlyFavBtn">⭐ Yêu thích</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <select id="pracChapterFilter" class="select" style="max-width:340px;"></select>
+          <select id="pracDiffFilter" class="select">
+            <option value="all">Tất cả mức độ</option>
+            <option value="basic">Câu hỏi cơ bản</option>
+            <option value="deep">Câu hỏi cần hiểu sâu</option>
+            <option value="confuse">Câu hỏi dễ nhầm lẫn</option>
+            <option value="grill">Dễ bị giám khảo hỏi xoáy</option>
+            <option value="exact">Cần học thuộc chính xác</option>
+          </select>
+          <span style="margin-left:auto;font-size:14px;font-weight:600;color:var(--text-muted);" id="pracCounter">Câu 0 / 0</span>
+        </div>
+
+        <div class="card" id="practiceCard">
+          <div class="q-card-header">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <span class="badge badge-chapter" id="pracChapterBadge">Chương</span>
+              <span class="badge" id="pracDiffBadge">Mức độ</span>
+            </div>
+            <button class="btn btn-sm" id="pracFavBtn">☆ Yêu thích</button>
+          </div>
+
+          <div class="q-title" id="pracQuestion">Đang tải câu hỏi...</div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button class="btn btn-sm" id="toggleKeywordsBtn">💡 Hiện gợi ý từ khóa</button>
+            <button class="btn btn-sm" id="toggleOutlineBtn">📋 Hiện dàn ý chốt ý</button>
+            <button class="btn btn-primary btn-sm" id="toggleAnswerBtn">📖 Hiện đáp án tham khảo</button>
+            <button class="btn btn-purple btn-sm" id="toggleFollowupBtn">🔥 Chế độ hỏi xoáy (Follow-up)</button>
+          </div>
+
+          <div id="pracKeywordsBox" class="reveal-box hidden">
+            <h4>💡 Từ khóa cốt lõi cần bật ra khi nói</h4>
+            <div class="kw-list" id="pracKeywords"></div>
+          </div>
+
+          <div id="pracOutlineBox" class="reveal-box hidden">
+            <h4>📋 Dàn ý trả lời ngắn gọn (30 giây)</h4>
+            <ul class="outline-list" id="pracOutline"></ul>
+          </div>
+
+          <div id="pracAnswerBox" class="reveal-box hidden">
+            <h4>📖 Đáp án tham khảo chuẩn đề cương</h4>
+            <div class="answer-text" id="pracAnswer"></div>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);">
+              <strong style="font-size:13px;color:var(--danger);">⚠️ Lỗi thường gặp cần tránh:</strong>
+              <ul class="mistake-list" id="pracMistakes" style="font-size:13px;margin-top:6px;"></ul>
+            </div>
+          </div>
+
+          <div id="pracFollowupBox" class="reveal-box hidden" style="border-color:var(--purple);">
+            <h4 style="color:var(--purple);">🔥 Giám khảo hỏi xoáy tiếp (Kiểm tra hiểu bản chất)</h4>
+            <ul class="followup-list" id="pracFollowups"></ul>
+          </div>
+
+          <div class="action-row">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <span style="font-size:13px;color:var(--text-muted);align-self:center;">Tự đánh giá:</span>
+              <button class="btn btn-sm btn-success" data-status="mastered">✅ Đã thuộc</button>
+              <button class="btn btn-sm btn-warning" data-status="review">🔄 Cần ôn lại</button>
+              <button class="btn btn-sm btn-danger" data-status="unlearned">❌ Chưa thuộc</button>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn" id="prevQBtn">← Câu trước</button>
+              <button class="btn btn-primary" id="nextQBtn">Câu tiếp theo →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: EXAM SIMULATOR -->
+      <section id="tab-exam" class="tab-view hidden">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Mô phỏng phòng thi vấn đáp</h2>
+            <p class="page-sub">Bốc ngẫu nhiên không trùng lặp • Bấm giờ suy nghĩ & trả lời • Khóa đáp án trước khi nói xong</p>
+          </div>
+        </div>
+
+        <!-- Setup Screen -->
+        <div id="examSetupCard" class="card" style="max-width:640px;">
+          <h3 style="margin-bottom:16px;">Thiết lập lượt thi vấn đáp</h3>
+          <div class="form-group">
+            <label>Phạm vi kiến thức</label>
+            <select id="examChapterSelect" class="select" style="width:100%;"></select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div class="form-group">
+              <label>Số lượng câu hỏi trong lượt thi</label>
+              <input type="number" id="examCountInput" min="1" max="50" value="5">
+            </div>
+            <div class="form-group">
+              <label>Thời gian mỗi câu (giây)</label>
+              <input type="number" id="examTimeInput" min="15" max="600" value="90">
+            </div>
+          </div>
+          <div class="form-group">
+            <label style="display:flex;align-items:center;gap:8px;font-weight:500;cursor:pointer;">
+              <input type="checkbox" id="examIncludeFollowup" checked style="width:auto;">
+              Kèm 1 câu hỏi xoáy phụ của giám khảo sau mỗi câu chính
+            </label>
+          </div>
+          <button class="btn btn-primary" id="startExamBtn" style="width:100%;margin-top:8px;">🎙️ Bắt đầu vào phòng thi</button>
+        </div>
+
+        <!-- Active Exam Screen -->
+        <div id="examActiveCard" class="card hidden">
+          <div class="q-card-header">
+            <div>
+              <span class="badge badge-chapter" id="examProgressBadge">Câu 1 / 5</span>
+              <span class="badge" id="examDiffBadge" style="margin-left:6px;">Mức độ</span>
+            </div>
+            <div class="timer-box" id="examTimerBox">⏱️ <span id="examTimerDisplay">01:30</span></div>
+          </div>
+
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:6px;" id="examChapterLabel"></p>
+          <div class="q-title" id="examQuestionText"></div>
+
+          <div id="examBeforeFinish">
+            <div style="padding:16px;border-radius:12px;background:var(--primary-soft);color:var(--primary);font-size:14px;margin-bottom:16px;">
+              🎙️ <strong>Hãy trình bày câu trả lời thành lời ngay bây giờ.</strong> Đáp án được khóa để mô phỏng đúng áp lực phòng thi.
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn btn-sm" id="examHintBtn">💡 Xin giám khảo gợi ý từ khóa</button>
+              <button class="btn btn-primary" id="finishAnswerBtn">✅ Tôi đã trả lời xong — Mở đối chiếu</button>
+            </div>
+            <div id="examHintBox" class="reveal-box hidden">
+              <h4>💡 Từ khóa gợi ý</h4>
+              <div class="kw-list" id="examKeywords"></div>
+            </div>
+          </div>
+
+          <div id="examAfterFinish" class="hidden">
+            <div class="reveal-box">
+              <h4>📋 Dàn ý chuẩn & Đáp án đối chiếu</h4>
+              <ul class="outline-list" id="examOutline" style="margin-bottom:12px;"></ul>
+              <div class="answer-text" id="examAnswer"></div>
+            </div>
+
+            <div id="examFollowupSection" class="reveal-box" style="border-color:var(--purple);">
+              <h4 style="color:var(--purple);">🔥 Giám khảo hỏi xoáy thêm:</h4>
+              <p id="examFollowupQ" style="font-weight:600;margin-bottom:8px;"></p>
+              <p style="font-size:13px;color:var(--text-muted);">Hãy thử trả lời nhanh câu hỏi phụ này trong 20 giây trước khi tự chấm điểm!</p>
+            </div>
+
+            <div class="action-row">
+              <div>
+                <strong style="font-size:14px;display:block;margin-bottom:8px;">Tự chấm mức độ trả lời của bạn cho câu này:</strong>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button class="btn btn-success" onclick="gradeExamQuestion(2)">🌟 Tốt / Trôi chảy (2đ)</button>
+                  <button class="btn btn-warning" onclick="gradeExamQuestion(1)">🤔 Tạm ổn / Còn thiếu ý (1đ)</button>
+                  <button class="btn btn-danger" onclick="gradeExamQuestion(0)">❌ Chưa đạt / Bí ý (0đ)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exam Summary Screen -->
+        <div id="examResultCard" class="card hidden">
+          <h3 style="font-size:20px;margin-bottom:8px;">🎓 Kết quả lượt thi vấn đáp</h3>
+          <p id="examScoreSummary" style="font-size:16px;font-weight:600;color:var(--primary);margin-bottom:16px;"></p>
+          <div id="examResultBreakdown" style="margin-bottom:20px;"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="resetExamUI()">🔁 Thi lượt mới</button>
+            <button class="btn btn-warning" id="retryWeakExamBtn">🎯 Luyện lại các câu chưa đạt</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: HARD QUESTIONS -->
+      <section id="tab-hard" class="tab-view hidden">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Phân loại chuyên sâu & Luyện câu hỏi khó</h2>
+            <p class="page-sub">Tập trung vào các nhóm câu dễ mất điểm hoặc hay bị giám khảo vặn ngược</p>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="hardCategoryCards"></div>
+        <div id="hardQuestionList"></div>
+      </section>
+
+      <!-- TAB 5: QUESTION BANK & SYLLABUS -->
+      <section id="tab-bank" class="tab-view hidden">
+        <div class="page-header">
+          <div>
+            <h2 class="page-title">Ngân hàng câu hỏi & Quản lý đề cương</h2>
+            <p class="page-sub">Tìm kiếm, chỉnh sửa câu hỏi hoặc tải lên đề cương môn học mới</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="openAddQModalBtn">+ Thêm câu hỏi</button>
+            <button class="btn" id="openImportModalBtn2">📄 Nhập đề cương mới (TXT/DOCX/PDF/Dán)</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="bankSearchInput" class="input" placeholder="🔍 Tìm theo từ khóa, khái niệm, tên vi sinh vật..." style="flex:1;min-width:240px;">
+          <select id="bankChapterFilter" class="select" style="max-width:300px;"></select>
+          <select id="bankDiffFilter" class="select">
+            <option value="all">Tất cả mức độ</option>
+            <option value="basic">Cơ bản</option>
+            <option value="deep">Cần hiểu sâu</option>
+            <option value="confuse">Dễ nhầm lẫn</option>
+            <option value="grill">Hay bị hỏi xoáy</option>
+            <option value="exact">Học thuộc chính xác</option>
+          </select>
+        </div>
+
+        <div id="bankListContainer"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD / EDIT QUESTION -->
+  <div class="modal-backdrop" id="questionModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 id="qModalTitle">Thêm câu hỏi mới</h3>
+        <button class="btn btn-sm" onclick="closeModal('questionModal')">✕</button>
+      </div>
+      <input type="hidden" id="editQId">
+      <div class="form-group">
+        <label>Chương / Chủ đề</label>
+        <input type="text" id="editQChapter" placeholder="VD: Chương II. Vi khuẩn và cổ khuẩn">
+      </div>
+      <div class="form-group">
+        <label>Phân loại độ khó</label>
+        <select id="editQDiff">
+          <option value="basic">Câu hỏi cơ bản</option>
+          <option value="deep">Câu hỏi cần hiểu sâu</option>
+          <option value="confuse">Câu hỏi dễ nhầm lẫn</option>
+          <option value="grill">Câu hỏi có khả năng bị giám khảo hỏi xoáy</option>
+          <option value="exact">Câu hỏi cần học thuộc chính xác</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Câu hỏi chính</label>
+        <textarea id="editQText" rows="2"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Từ khóa gợi ý (ngăn cách bởi dấu phẩy)</label>
+        <input type="text" id="editQKeywords" placeholder="VD: Peptidoglycan, Acid teichoic, Tím kết tinh, Cồn 95%">
+      </div>
+      <div class="form-group">
+        <label>Dàn ý trả lời ngắn gọn (mỗi ý 1 dòng)</label>
+        <textarea id="editQOutline" rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Câu trả lời đầy đủ tham khảo</label>
+        <textarea id="editQAnswer" rows="4"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Câu hỏi phụ giám khảo có thể hỏi xoáy (mỗi câu 1 dòng)</label>
+        <textarea id="editQFollowups" rows="2"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Lỗi thường gặp khi trả lời (mỗi ý 1 dòng)</label>
+        <textarea id="editQMistakes" rows="2"></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn" onclick="closeModal('questionModal')">Hủy</button>
+        <button class="btn btn-primary" id="saveQuestionBtn">💾 Lưu câu hỏi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORT NEW SYLLABUS -->
+  <div class="modal-backdrop" id="importModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3>Nhập bộ đề cương mới</h3>
+        <button class="btn btn-sm" onclick="closeModal('importModal')">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">
+        Bạn có thể tải lên file <strong>.txt / .md / .json</strong> hoặc dán trực tiếp nội dung đề cương. Hệ thống sẽ tự động phân tách theo chương/mục, trích xuất từ khóa, dàn ý và tạo câu hỏi phản biện tự động.
+      </p>
+      <div class="form-group">
+        <label>Tên học phần / Bộ đề cương</label>
+        <input type="text" id="newDeckName" placeholder="VD: Sinh học phân tử - Học kỳ 1">
+      </div>
+      <div class="form-group">
+        <label>Chọn file đề cương (.txt, .md, .json)</label>
+        <input type="file" id="syllabusFileInput" accept=".txt,.md,.json">
+      </div>
+      <div class="form-group">
+        <label>Hoặc dán trực tiếp nội dung đề cương vào đây</label>
+        <textarea id="syllabusRawText" rows="8" placeholder="Mẹo định dạng để bóc tách chuẩn nhất:&#10;I. Tên chương&#10;1. Câu hỏi hoặc tiêu đề mục&#10;- Ý trả lời 1&#10;- Ý trả lời 2..."></textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button class="btn" onclick="closeModal('importModal')">Đóng</button>
+        <button class="btn btn-primary" id="processSyllabusBtn">⚡ Phân tích & Tạo bộ câu hỏi</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* =========================================================================
+   1. DỮ LIỆU ĐỀ CƯƠNG THẬT: HỌC PHẦN VI SINH VẬT VÀ VIRUS (ĐẦY ĐỦ 11 CHƯƠNG)
+   ========================================================================= */
+const DEFAULT_DECK = {
+  id: "vsv-virus-2026",
+  name: "Vi sinh vật và Virus (Sư phạm Sinh học)",
+  questions: [
+    // CHƯƠNG I
+    {
+      id: "q1",
+      chapter: "A.I. Tổng quan về vi sinh vật",
+      difficulty: "basic",
+      question: "Trình bày khái niệm, đối tượng nghiên cứu và 5 đặc điểm chung cơ bản của vi sinh vật. Vì sao kích thước nhỏ lại giúp vi sinh vật sinh trưởng cực nhanh?",
+      keywords: ["Kính hiển vi", "Tỷ lệ S/V cực lớn", "Hấp thụ nhiều - chuyển hóa nhanh", "Sinh trưởng nhanh", "Dễ phát sinh biến dị", "Phân bố rộng"],
+      outline: [
+        "Khái niệm: Sinh vật kích thước hiển vi, cấu tạo đơn giản (gồm cả nhân sơ và nhân thực).",
+        "5 đặc điểm chung: Kích thước nhỏ (S/V lớn) → Hấp thụ nhiều, chuyển hóa nhanh → Sinh trưởng nhanh, phát triển mạnh → Thích ứng nhanh, dễ biến dị → Phân bố rộng.",
+        "Giải thích: Tỷ lệ diện tích bề mặt trên thể tích (S/V) cực lớn giúp tốc độ trao đổi chất qua bề mặt tế bào diễn ra vô cùng nhanh chóng."
+      ],
+      answer: "1. Khái niệm & Đối tượng: Vi sinh vật là những sinh vật có kích thước rất nhỏ (phần lớn phải quan sát qua kính hiển vi), cấu tạo tế bào đơn giản, bao gồm cả nhóm nhân sơ và nhân thực thuộc nhiều nhóm phân loại khác nhau.\n2. Đặc điểm chung:\n- Kích thước nhỏ → tỷ lệ S/V cực lớn giúp hấp thụ dinh dưỡng vô cùng nhanh.\n- Hấp thụ nhiều, chuyển hóa nhanh.\n- Sinh trưởng nhanh, phát triển mạnh.\n- Thích ứng nhanh, dễ phát sinh biến dị.\n- Phân bố rộng ở nhiều môi trường (kể cả môi trường khắc nghiệt như suối nước nóng Aquifex, nước siêu mặn Halobacterium, vi tảo khô hạn Dunaliella, vi sinh vật ưa lạnh vùng cực).",
+      followups: [
+        "Virus có được xếp là sinh vật nhân sơ hay nhân thực không? Vì sao?",
+        "Tại sao vi sinh vật dễ phát sinh biến dị và biểu hiện ngay ra kiểu hình?"
+      ],
+      mistakes: [
+        "Nêu thiếu mối liên hệ nhân quả giữa kích thước nhỏ → tỷ lệ S/V lớn → tốc độ trao đổi chất cao.",
+        "Đồng nhất vi sinh vật chỉ gồm vi khuẩn (quên vi nấm, vi tảo, động vật nguyên sinh)."
+      ]
+    },
+    {
+      id: "q2",
+      chapter: "A.I. Tổng quan về vi sinh vật",
+      difficulty: "confuse",
+      question: "Phân biệt tế bào nhân sơ (Prokaryote), tế bào nhân thực (Eukaryote) và thực thể vô bào (Virus).",
+      keywords: ["Cấu tạo tế bào", "Màng nhân", "DNA vòng vs DNA thẳng", "Bào quan có màng", "Kích thước µm vs nm", "Phân đôi / Nguyên-giảm phân / Ký sinh nội bào"],
+      outline: [
+        "Cấu tạo & Nhân: Nhân sơ (chưa có màng nhân), Nhân thực (nhân hoàn chỉnh có màng nhân), Thực thể vô bào (chưa có cấu tạo tế bào).",
+        "Vật chất di truyền: Nhân sơ (DNA vòng vùng nhân), Nhân thực (DNA thẳng trong nhân), Virus (chỉ DNA hoặc RNA).",
+        "Bào quan & Kích thước: Nhân sơ (bào quan không màng, 1–10 µm), Nhân thực (bào quan có màng, 10–100 µm), Virus (không bào quan, kích thước nm).",
+        "Sinh sản: Phân đôi (nhân sơ) vs Nguyên phân/giảm phân (nhân thực) vs Chỉ nhân lên trong tế bào chủ (virus)."
+      ],
+      answer: "• Đại diện: Nhân sơ (Vi khuẩn, cổ khuẩn); Nhân thực (Nấm men, nấm mốc, vi tảo, ĐVNS); Vô bào (Virus).\n• Cấu tạo & Nhân: Nhân sơ có tế bào đơn giản, chưa có nhân hoàn chỉnh; Nhân thực có tế bào phức tạp, có nhân hoàn chỉnh bao bọc bởi màng nhân; Virus không có cấu tạo tế bào, không nhân.\n• Vật chất di truyền: Nhân sơ chủ yếu DNA dạng vòng ở vùng nhân; Nhân thực là DNA dạng thẳng trong nhân; Virus chỉ chứa DNA hoặc RNA.\n• Bào quan: Nhân sơ không có bào quan có màng (ribosome 70S); Nhân thực có bào quan có màng (ribosome 80S); Virus không có bào quan.\n• Kích thước & Sinh sản: Nhân sơ 1–10 µm (chủ yếu phân đôi); Nhân thực 10–100 µm (nguyên phân, giảm phân); Virus cỡ nanomet (chỉ nhân lên nhờ bộ máy sinh tổng hợp của tế bào chủ).",
+      followups: [
+        "Vi khuẩn không có ti thể thì quá trình hô hấp hiếu khí tạo ATP diễn ra ở đâu?",
+        "Cổ khuẩn (Archaea) là tế bào nhân sơ nhưng có điểm gì giống tế bào nhân thực?"
+      ],
+      mistakes: [
+        "Nói tế bào nhân sơ không có bào quan nào cả (thực tế vẫn có ribosome 70S nhưng không có màng bao).",
+        "Nói virus chứa cả DNA và RNA."
+      ]
+    },
+    {
+      id: "q3",
+      chapter: "A.I. Tổng quan về vi sinh vật",
+      difficulty: "deep",
+      question: "Trình bày bước chuyển từ hệ thống phân loại 5 giới (Whittaker, 1969) sang hệ thống 3 lãnh giới (Carl Woese, 1990). Vì sao phải tách Cổ khuẩn ra khỏi Vi khuẩn?",
+      keywords: ["Robert Whittaker 1969", "Monera", "Carl Woese", "16S rRNA / 18S rRNA", "Bacteria - Archaea - Eukarya", "Peptidoglycan"],
+      outline: [
+        "Hệ thống 5 giới (Whittaker, 1969): Khởi sinh (Monera), Nguyên sinh, Nấm, Thực vật, Động vật — nhược điểm là gộp chung Vi khuẩn và Cổ khuẩn vào Monera.",
+        "Hệ thống 3 lãnh giới (Carl Woese, 1977/1990): Dựa trên trình tự gen 16S/18S rRNA chia thành Bacteria, Archaea và Eukarya.",
+        "Lý do tách Archaea: Dù có cấu trúc nhân sơ nhưng thành tế bào không chứa peptidoglycan, màng lipid liên kết ether và bộ máy phiên mã/dịch mã giống sinh vật nhân thực."
+      ],
+      answer: "• Hệ thống 5 giới (Robert Whittaker, 1969): Dựa trên cấu trúc tế bào và kiểu dinh dưỡng gồm Monera (Khởi sinh), Protista (Nguyên sinh), Fungi (Nấm), Plantae (Thực vật) và Animalia (Động vật). Hạn chế lớn là gộp chung Vi khuẩn thật và Cổ khuẩn vào giới Monera dù khác biệt sâu sắc ở mức phân tử.\n• Hệ thống 3 lãnh giới (Carl Woese, 1977–1990): Dựa trên phân tích trình tự gen rRNA tiểu phần nhỏ (16S rRNA ở nhân sơ và 18S rRNA ở nhân thực), chia sinh giới thành 3 miền (Domain): Bacteria (Vi khuẩn thật), Archaea (Cổ khuẩn) và Eukarya (Sinh vật nhân thực).\n• Cơ sở tách Archaea: Tuy mang hình thái nhân sơ nhưng Archaea không có peptidoglycan ở thành tế bào, lipid màng là liên kết ether và hệ thống sao chép, phiên mã, dịch mã lại giống sinh vật nhân thực.",
+      followups: [
+        "Tại sao Carl Woese lại chọn gen 16S rRNA làm 'đồng hồ phân tử' để phân loại tiến hóa?",
+        "Nguyên tắc viết danh pháp hai phần của vi sinh vật gồm những quy tắc nào?"
+      ],
+      mistakes: [
+        "Nhầm lẫn năm đề xuất hoặc tác giả của 2 hệ thống phân loại.",
+        "Cho rằng Archaea gần với Bacteria hơn Eukarya về mặt phân tử."
+      ]
+    },
+    {
+      id: "q4",
+      chapter: "A.I. Tổng quan về vi sinh vật",
+      difficulty: "basic",
+      question: "Nêu các cột mốc tiêu biểu trong lịch sử phát triển vi sinh vật học (Hooke, Leeuwenhoek, Pasteur, Koch, Ivanovsky, Fleming, Woese) và vai trò của VSV trong tự nhiên, đời sống.",
+      keywords: ["Leeuwenhoek 1676", "Pasteur bình cổ ngỗng", "Koch định đề bệnh lao/tả", "Ivanovsky 1892 virus", "Fleming penicillin", "Chu trình sinh địa hóa"],
+      outline: [
+        "Giai đoạn quan sát: R. Hooke (1665 mô tả nấm mốc), A. van Leeuwenhoek (1676 người đầu tiên thấy vi khuẩn/nguyên sinh động vật).",
+        "Giai đoạn bệnh học & hóa sinh: L. Pasteur (1861 thí nghiệm bình cổ ngỗng bác bỏ thuyết tự sinh, lên men, tiệt trùng), R. Koch (vi khuẩn lao 1882, tả 1883), D. Ivanovsky (1892 phát hiện mầm bệnh khảm thuốc lá lọt qua màng lọc vi khuẩn), A. Fleming (1928 phát hiện penicillin).",
+        "Vai trò tự nhiên: Phân giải chất hữu cơ, khép kín chu trình sinh địa hóa (C, N, S, P), quang hợp tạo O2."
+      ],
+      answer: "• Các mốc lịch sử chính:\n- Giai đoạn 1: Robert Hooke (1665) mô tả nấm mốc; Antonie van Leeuwenhoek (1676) tự chế kính hiển vi, đầu tiên quan sát vi sinh vật sống.\n- Giai đoạn 2: Louis Pasteur (1857–1861) chứng minh bản chất lên men, thí nghiệm bình cổ ngỗng bác bỏ thuyết tự sinh; Robert Koch tìm ra vi khuẩn lao (1882) và tả (1883).\n- Giai đoạn 3 & 4: Dmitri Ivanovsky (1892) và M. Beijerinck (1898) mở đầu virus học qua bệnh khảm thuốc lá; Eduard Buchner (1897) lên men không cần tế bào sống; Alexander Fleming (1928) phát hiện kháng sinh penicillin.\n- Giai đoạn 5: Carl Woese (1977–1990) phân tích 16S rRNA thiết lập 3 lãnh giới.\n• Vai trò: Trong tự nhiên giúp phân giải xác hữu cơ, tuần hoàn C, N, S, P và tạo O2; trong đời sống ứng dụng sản xuất thực phẩm lên men, kháng sinh, phân bón vi sinh và xử lý ô nhiễm môi trường.",
+      followups: [
+        "Thí nghiệm bình cổ ngỗng của Louis Pasteur đã chứng minh điều gì?",
+        "Mặt trái (tác hại) của vi sinh vật đối với đời sống con người là gì?"
+      ],
+      mistakes: [
+        "Nhầm lẫn người đầu tiên quan sát thấy vi khuẩn là Robert Hooke thay vì Leeuwenhoek."
+      ]
+    },
+
+    // CHƯƠNG II
+    {
+      id: "q5",
+      chapter: "B.II. Vi khuẩn và cổ khuẩn",
+      difficulty: "grill",
+      question: "Phân biệt vi khuẩn Gram dương (+) và Gram âm (-). Trình bày chi tiết 4 bước và nguyên lý hóa học của phương pháp nhuộm Gram.",
+      keywords: ["Peptidoglycan dày vs mỏng", "Acid teichoic", "Màng ngoài LPS", "Crystal Violet - Lugol - Cồn 95% - Safranin", "Tím vs Hồng/Đỏ"],
+      outline: [
+        "4 bước nhuộm: (1) Tím kết tinh → (2) Cố định Lugol (tạo phức CV-I) → (3) Tẩy màu cồn 95% (bước quyết định) → (4) Nhuộm bổ sung Safranin.",
+        "Cơ chế tẩy cồn: Gram (+) có peptidoglycan dày (20–80 nm) bị cồn làm mất nước co rút, giữ chặt phức CV-I (màu tím). Gram (-) có màng ngoài giàu lipid bị cồn hòa tan và peptidoglycan mỏng (2–7 nm) bị rửa trôi phức CV-I → bắt màu hồng Safranin.",
+        "Khác biệt cấu trúc & độc tố: Gram (+) có acid teichoic, tiết ngoại độc tố, nhạy penicillin; Gram (-) có màng ngoài chứa LPS (nội độc tố Lipid A)."
+      ],
+      answer: "• Nguyên lý & 4 bước nhuộm Gram:\n1. Nhuộm Tím kết tinh (Crystal Violet): Cả hai loại vi khuẩn đều bắt màu tím.\n2. Cố định bằng Lugol (Iod): Tạo phức hợp tím kết tinh – iod (CV-I) không tan trong nước bên trong tế bào.\n3. Tẩy màu bằng cồn 95% (bước quyết định): Ở Gram (+), cồn làm mất nước khiến mạng lưới peptidoglycan dày (20–80 nm) co rút lại, giữ chặt phức CV-I nên giữ màu tím. Ở Gram (-), cồn hòa tan lớp màng ngoài giàu lipid và rửa trôi phức CV-I qua lớp peptidoglycan mỏng (2–7 nm) làm tế bào mất màu.\n4. Nhuộm bổ sung Safranin: Gram (+) giữ màu tím; Gram (-) bắt màu hồng/đỏ.\n• Khác biệt sinh học: Gram (+) có acid teichoic, tiết ngoại độc tố (protein), rất nhạy cảm với penicillin/lysozyme (tạo protoplast khi mất thành). Gram (-) có màng ngoài chứa porin và LPS (mang nội độc tố Lipid A), ít nhạy cảm hơn với penicillin (tạo spheroplast).",
+      followups: [
+        "Nếu quên bước cố định bằng dung dịch Lugol thì kết quả nhuộm Gram sẽ ra sao?",
+        "Tại sao vi khuẩn Gram âm lại ít nhạy cảm với kháng sinh Penicillin hơn vi khuẩn Gram dương?",
+        "Phân biệt Protoplast và Spheroplast khi xử lý thành tế bào vi khuẩn bằng lysozyme?"
+      ],
+      mistakes: [
+        "Trả lời sai bước quyết định của nhuộm Gram (bước quyết định là tẩy cồn 95%, không phải bước nhuộm Safranin).",
+        "Nhầm lẫn ngoại độc tố (Gram +) với nội độc tố Lipid A (Gram -)."
+      ]
+    },
+    {
+      id: "q6",
+      chapter: "B.II. Vi khuẩn và cổ khuẩn",
+      difficulty: "basic",
+      question: "Trình bày cấu trúc tế bào vi khuẩn và chức năng của các thành phần: vỏ nhầy, màng sinh chất, vùng nhân, plasmid, ribosome, roi, lông bám và pili.",
+      keywords: ["Vỏ nhầy tránh thực bào", "Màng sinh chất hô hấp ATP", "DNA vòng vùng nhân", "Plasmid kháng thuốc", "Ribosome 70S", "Roi flagellin", "Pili tiếp hợp"],
+      outline: [
+        "Vỏ nhầy (Capsule): Polysaccharide/polypeptide, chống khô hạn, hạn chế thực bào, tạo biofilm.",
+        "Màng sinh chất: Lớp kép phospholipid + protein; đặc biệt là nơi diễn ra chuỗi chuyền electron và tổng hợp ATP (do không có ti thể).",
+        "Vùng nhân & Plasmid: Vùng nhân chứa DNA kép vòng không màng bao; Plasmid là DNA vòng nhỏ ngoài NST mang gen kháng kháng sinh, truyền qua tiếp hợp.",
+        "Ribosome 70S (50S + 30S): Tổng hợp protein; Roi (flagellin) giúp di chuyển; Fimbriae giúp bám; Pili giới tính tham gia tiếp hợp."
+      ],
+      answer: "• Vỏ nhầy (Capsule): Cấu tạo từ polysaccharide (hoặc polypeptide), bảo vệ khỏi khô hạn, hạn chế thực bào của miễn dịch (vd: Streptococcus pneumoniae) và tạo màng sinh học biofilm.\n• Thành tế bào: Peptidoglycan duy trì hình dạng và chống vỡ do áp suất thẩm thấu.\n• Màng sinh chất: Lớp kép phospholipid và protein; kiểm soát vận chuyển chất và là nơi diễn ra chuỗi chuyền electron tổng hợp ATP trong hô hấp tế bào.\n• Vùng nhân & Plasmid: Vùng nhân không màng bao chứa DNA mạch kép vòng; Plasmid là DNA vòng nhỏ tự nhân đôi ngoài NST, thường mang gen kháng kháng sinh.\n• Ribosome 70S (gồm 50S và 30S) tổng hợp protein; Thể vùi dự trữ glycogen, polyphosphate, lipid.\n• Phần phụ: Roi (từ protein flagellin) giúp di chuyển; Fimbriae là sợi ngắn giúp bám dính; Pili giới tính dài hơn, tham gia tiếp hợp truyền DNA.",
+      followups: [
+        "Phân biệt chức năng của Fimbriae (lông bám) và Pili giới tính?",
+        "Mất plasmid thì tế bào vi khuẩn có chết ngay không? Vì sao?"
+      ],
+      mistakes: [
+        "Nhầm ribosome vi khuẩn là 80S (80S là của sinh vật nhân thực).",
+        "Đánh đồng chức năng của fimbriae và pili giới tính."
+      ]
+    },
+    {
+      id: "q7",
+      chapter: "B.II. Vi khuẩn và cổ khuẩn",
+      difficulty: "deep",
+      question: "Trình bày đặc điểm, quá trình hình thành và ý nghĩa thực tiễn của nội bào tử (Endospore) ở vi khuẩn. Nội bào tử có phải là hình thức sinh sản không?",
+      keywords: ["Cấu trúc nghỉ tiềm sinh", "Bacillus & Clostridium", "Vách ngăn không đối xứng", "Ca-DPA và protein SASP", "Không phải sinh sản", "Hấp tiệt trùng 121°C"],
+      outline: [
+        "Bản chất: Cấu trúc nghỉ (tiềm sinh) cực bền vững bên trong tế bào sinh dưỡng của một số vi khuẩn Gram (+) như Bacillus, Clostridium.",
+        "6 bước hình thành: Nhân đôi DNA → Vách ngăn không đối xứng → Tế bào mẹ bao tiền bào tử (2 lớp màng) → Tạo cortex và lớp vỏ → Trưởng thành (mất nước, tích lũy Ca-DPA & SASP) → Ly giải tế bào mẹ giải phóng.",
+        "Khẳng định: KHÔNG phải sinh sản (1 tế bào mẹ chỉ tạo 1 nội bào tử) mà là cơ chế tồn tại qua điều kiện bất lợi; là thước đo chuẩn cho hấp tiệt trùng 121°C trong 15–20 phút."
+      ],
+      answer: "• Đặc điểm: Nội bào tử là cấu trúc nghỉ (tiềm sinh) cực kỳ bền vững hình thành bên trong tế bào sinh dưỡng của một số vi khuẩn Gram (+) như Bacillus và Clostridium, chịu nhiệt độ cao, khô hạn và hóa chất.\n• Sự hình thành (6 bước): (1) Nhân đôi DNA; (2) Hình thành vách ngăn không đối xứng chia thành tiền bào tử và tế bào mẹ; (3) Tế bào mẹ bao lấy tiền bào tử tạo 2 lớp màng; (4) Hình thành lớp cortex và các lớp vỏ bảo vệ; (5) Trưởng thành nhờ mất nước, tích lũy phức hợp Canxi-dipicolinate (Ca-DPA) và protein SASP; (6) Tế bào mẹ phân hủy giải phóng nội bào tử.\n• Vai trò & Lưu ý: Nội bào tử KHÔNG phải là hình thức sinh sản vì 1 tế bào chỉ tạo ra 1 nội bào tử. Trong y học và công nghiệp thực phẩm, nội bào tử là tiêu chuẩn đánh giá hiệu quả tiệt trùng (cần hấp ướt áp lực cao 121°C trong 15–20 phút).",
+      followups: [
+        "Thành phần hóa học nào bên trong lõi giúp nội bào tử chịu được nhiệt độ 100°C mà không biến tính DNA?",
+        "Phân biệt nội bào tử của vi khuẩn với bào tử vô tính của xạ khuẩn hay vi nấm?"
+      ],
+      mistakes: [
+        "Trả lời nội bào tử là hình thức sinh sản vô tính của vi khuẩn.",
+        "Quên nhắc tới phức hợp Ca-DPA và tình trạng mất nước."
+      ]
+    },
+    {
+      id: "q8",
+      chapter: "B.II. Vi khuẩn và cổ khuẩn",
+      difficulty: "confuse",
+      question: "Phân biệt 3 hình thức chuyển gen ngang ở vi khuẩn: Biến nạp (Transformation), Tải nạp (Transduction) và Tiếp hợp (Conjugation).",
+      keywords: ["DNA trần từ môi trường", "Thể thực khuẩn Bacteriophage", "Tiếp xúc trực tiếp Pili F+", "Griffith", "Tải nạp chung vs chuyên biệt"],
+      outline: [
+        "Biến nạp: Vi khuẩn nhận trực tiếp phân tử DNA trần từ môi trường (từ tế bào chết ly giải) vào tế bào chất (thí nghiệm Griffith).",
+        "Tải nạp: Chuyển DNA từ vi khuẩn cho sang nhận nhờ vật trung gian là thể thực khuẩn (bacteriophage) qua chu trình sinh tan hoặc tiềm tan.",
+        "Tiếp hợp: Truyền trực tiếp DNA (plasmid F hoặc plasmid R kháng kháng sinh) từ tế bào cho (F+/Hfr) sang tế bào nhận (F-) qua tiếp xúc trực tiếp và cầu pili giới tính."
+      ],
+      answer: "• Biến nạp (Transformation): Là quá trình vi khuẩn nhận trực tiếp phân tử DNA trần từ môi trường bên ngoài (do tế bào chết ly giải giải phóng) qua màng tế bào và tái tổ hợp vào bộ gen (điển hình: thí nghiệm của Griffith ở Streptococcus pneumoniae).\n• Tải nạp (Transduction): Là sự vận chuyển DNA từ vi khuẩn cho sang vi khuẩn nhận thông qua vật trung gian là virus của vi khuẩn (bacteriophage). Gồm tải nạp chung (chuyển đoạn DNA bất kỳ qua chu trình sinh tan) và tải nạp chuyên biệt (chuyển đoạn DNA nằm cạnh prophage qua chu trình tiềm tan).\n• Tiếp hợp (Conjugation): Là sự truyền trực tiếp vật chất di truyền (thường là plasmid F hoặc plasmid R mang gen kháng thuốc) từ tế bào cho (F+ hoặc Hfr) sang tế bào nhận (F-) thông qua tiếp xúc trực tiếp và cầu nối pili giới tính.",
+      followups: [
+        "Nếu xử lý môi trường bằng enzyme DNase thì hình thức chuyển gen ngang nào bị ức chế hoàn toàn? Vì sao?",
+        "Tại sao cơ chế tiếp hợp lại khiến tình trạng kháng kháng sinh lan truyền rất nhanh trong bệnh viện?"
+      ],
+      mistakes: [
+        "Nhầm lẫn giữa tải nạp (cần virus phage) và tiếp hợp (cần tiếp xúc trực tiếp qua pili).",
+        "Cho rằng tiếp hợp là sinh sản hữu tính tạo ra cá thể mới."
+      ]
+    },
+    {
+      id: "q9",
+      chapter: "B.II. Vi khuẩn và cổ khuẩn",
+      difficulty: "basic",
+      question: "Trình bày đặc điểm và vai trò của Xạ khuẩn (Actinomycetes) và Vi khuẩn lam (Cyanobacteria). Phân biệt Vi khuẩn với Cổ khuẩn.",
+      keywords: ["Xạ khuẩn dạng sợi phân nhánh", "Streptomyces kháng sinh", "Vi khuẩn lam cố định N2", "Diệp lục a & phycobilin", "Liên kết ether vs ester"],
+      outline: [
+        "Xạ khuẩn: Vi khuẩn nhân sơ dạng sợi phân nhánh giống nấm mốc, sinh sản bằng bào tử trần; nổi bật với chi Streptomyces sản xuất kháng sinh và phân giải cellulose/chitin.",
+        "Vi khuẩn lam: Nhân sơ quang hợp thải O2 nhờ diệp lục a và phycobilin; nhiều loài có tế bào dị hình cố định N2 làm phân bón sinh học.",
+        "Vi khuẩn vs Cổ khuẩn: Cổ khuẩn không có peptidoglycan thật, màng lipid liên kết ether (vi khuẩn là ester), có protein giống histone và bộ máy phiên mã giống nhân thực."
+      ],
+      answer: "• Xạ khuẩn: Là vi khuẩn nhân sơ có thành peptidoglycan nhưng cấu tạo dạng sợi dài phân nhánh giống nấm mốc, sinh sản bằng bào tử vô tính. Vai trò lớn nhất là sản xuất kháng sinh (vd: Streptomyces tạo streptomycin), phân giải chất hữu cơ phức tạp (cellulose, chitin) và đối kháng vi sinh vật gây bệnh cây trồng.\n• Vi khuẩn lam (Cyanobacteria): Nhân sơ quang hợp giải phóng O2 (chứa diệp lục a và phycobilin); nhiều loài có khả năng cố định N2 khí quyển thành dạng cây hấp thụ được, ứng dụng làm phân bón sinh học.\n• Phân biệt Vi khuẩn (Bacteria) & Cổ khuẩn (Archaea): Cả hai đều nhân sơ, DNA vòng, phân đôi; nhưng Cổ khuẩn có lipid màng liên kết ether (vi khuẩn là ester), thành tế bào không chứa peptidoglycan thật, có protein tương tự histone và bộ máy phiên mã phức tạp giống nhân thực.",
+      followups: [
+        "Vì sao xạ khuẩn có hình thái sợi giống nấm mốc nhưng lại được xếp vào giới Vi khuẩn chứ không phải Nấm?",
+        "Tại sao các loài cổ khuẩn (Archaea) thường sống được ở suối nước nóng sôi hoặc hồ siêu mặn?"
+      ],
+      mistakes: [
+        "Xếp xạ khuẩn vào nhóm Vi nấm do có dạng sợi và sinh sản bằng bào tử."
+      ]
+    },
+
+    // CHƯƠNG III
+    {
+      id: "q10",
+      chapter: "B.III. Vi nấm",
+      difficulty: "basic",
+      question: "Nêu đặc điểm chung, cấu trúc tế bào vi nấm và cơ chế dinh dưỡng hấp thụ (vai trò của enzyme ngoại bào).",
+      keywords: ["Nhân thực ribosome 80S", "Thành Chitin & beta-glucan", "Màng Ergosterol", "Không quang hợp", "Tiêu hóa ngoại bào", "Enzyme thủy phân"],
+      outline: [
+        "Đặc điểm chung: Tế bào nhân thực (ribosome 80S), không có diệp lục, sống dị dưỡng kiểu hấp thụ.",
+        "Cấu trúc đặc trưng: Thành tế bào bằng chitin và β-glucan (khác cellulose thực vật); màng sinh chất chứa ergosterol (đích của thuốc kháng nấm).",
+        "Cơ chế dinh dưỡng: Tiết hệ enzyme ngoại bào thủy phân đại phân tử (cellulose, tinh bột, protein, lignin) thành đơn phân hòa tan rồi hấp thụ qua thành và màng tế bào."
+      ],
+      answer: "• Đặc điểm chung & Cấu trúc: Vi nấm là sinh vật nhân thực (có màng nhân, ti thể, bộ máy Golgi, ribosome 80S), không quang hợp. Thành tế bào cấu tạo từ chitin và beta-glucan; màng sinh chất chứa sterol đặc trưng là ergosterol (đích tác động của thuốc kháng nấm).\n• Cơ chế dinh dưỡng hấp thụ: Do có thành tế bào cứng nên vi nấm không thể thực bào. Chúng thực hiện 'tiêu hóa ngoài tế bào': đỉnh sợi nấm tiết enzyme ngoại bào (cellulase, amylase, protease, lipase) phân cắt đại phân tử hữu cơ phức tạp thành đơn phân hòa tan (glucose, axit amin) rồi hấp thụ qua thành và màng tế bào.\n• Vai trò: Là sinh vật phân giải chủ lực xác thực vật giàu cellulose/lignin trong tự nhiên và cung cấp nguồn enzyme công nghiệp.",
+      followups: [
+        "Tại sao thuốc kháng nấm (như Amphotericin B hay nhóm Azole) thường nhắm vào Ergosterol trên màng tế bào nấm?",
+        "Hạch nhân trong nhân tế bào nấm có phải là một nhân phụ thứ hai không?"
+      ],
+      mistakes: [
+        "Nhầm thành tế bào nấm cấu tạo từ cellulose (thực vật) hoặc peptidoglycan (vi khuẩn).",
+        "Cho rằng nấm lấy thức ăn bằng cách thực bào."
+      ]
+    },
+    {
+      id: "q11",
+      chapter: "B.III. Vi nấm",
+      difficulty: "confuse",
+      question: "Phân biệt Nấm men (Yeast), Nấm sợi (Mold) và Nấm lưỡng hình (Dimorphic fungi). Nêu quy tắc chuyển đổi hình thái theo nhiệt độ.",
+      keywords: ["Đơn bào nảy chồi", "Đa bào sợi hypha - mycelium", "Khuẩn lạc nhầy thơm vs bông xốp", "Mold in the cold, Yeast in the heat", "Candida albicans"],
+      outline: [
+        "Nấm men: Đơn bào (3–10 µm), sinh sản nảy chồi hoặc phân đôi; khuẩn lạc tròn, ẩm nhầy, mùi men thơm (vd: Saccharomyces cerevisiae).",
+        "Nấm sợi: Đa bào dạng sợi ống (hypha) tạo hệ sợi (mycelium), sinh trưởng kéo dài ở đỉnh sợi; khuẩn lạc khô xốp, dạng bông/nhung/bột nhiều màu sắc (vd: Aspergillus, Penicillium).",
+        "Nấm lưỡng hình: Chuyển đổi qua lại giữa dạng sợi và men theo nhiệt độ — quy tắc 'Mold in the cold (25°C), Yeast in the heat (37°C trong cơ thể người)'."
+      ],
+      answer: "• Nấm men (Yeasts): Tổ chức đơn bào độc lập (3–10 µm), hình cầu/bầu dục; sinh trưởng bằng nảy chồi hoặc phân cắt nhị phân; khuẩn lạc tròn, bề mặt lồi ẩm ướt, nhầy bóng, mùi men thơm (vd: Saccharomyces cerevisiae).\n• Nấm sợi (Molds): Tổ chức đa bào dạng sợi hình ống phân nhánh (hypha) đan thành hệ sợi (mycelium gồm sợi cơ chất và sợi khí sinh); sinh trưởng kéo dài định hướng tại chóp đỉnh sợi; khuẩn lạc lan tỏa, xốp bông, dạng nhung/bột mang sắc tố bào tử (vd: Aspergillus niger, Penicillium chrysogenum).\n• Nấm lưỡng hình: Chuyển đổi qua lại giữa hai dạng tùy môi trường. Các nấm gây bệnh hệ thống (Histoplasma capsulatum, Talaromyces marneffei) ở dạng sợi khi sống hoại sinh ở 25°C nhưng chuyển sang dạng nấm men khi ký sinh trong cơ thể người ở 37°C ('Mold in the cold, Yeast in the heat'). Riêng Candida albicans thường ở dạng men nhưng tạo sợi giả/thật khi xâm lấn mô.",
+      followups: [
+        "Phân biệt sợi nấm không có vách ngăn (coenocytic) và sợi nấm có vách ngăn (septate), kèm đại diện?",
+        "Nêu đặc điểm nhận diện dưới kính hiển vi để phân biệt nấm cúc (Aspergillus) và nấm chổi (Penicillium)?"
+      ],
+      mistakes: [
+        "Nhầm lẫn nhiệt độ chuyển dạng của nấm lưỡng hình (25°C là dạng sợi, 37°C là dạng men).",
+        "Cho rằng sợi nấm có vách ngăn thì các tế bào tách biệt hoàn toàn không trao đổi chất (thực tế có lỗ thông trên vách ngăn)."
+      ]
+    },
+    {
+      id: "q12",
+      chapter: "B.III. Vi nấm",
+      difficulty: "exact",
+      question: "Trình bày các hình thức sinh sản vô tính và hữu tính ở vi nấm; nêu ứng dụng và tác hại tiêu biểu của các đại diện vi nấm.",
+      keywords: ["Nảy chồi", "Bào tử đính - nang - đốt - vách dày", "Bào tử tiếp hợp - túi (8) - đảm (4)", "Aflatoxin", "Trichoderma", "Penicillin"],
+      outline: [
+        "Sinh sản vô tính: Nảy chồi/phân đôi (nấm men); Bào tử đính ngoài (Aspergillus), Bào tử nang trong túi (Rhizopus), Bào tử đốt (Geotrichum), Bào tử vách dày (Candida).",
+        "Sinh sản hữu tính (Tiếp hợp chất nguyên sinh → Tiếp hợp nhân → Giảm phân): Bào tử tiếp hợp (Zygospore), Bào tử túi (thường 8 bào tử trong ascus), Bào tử đảm (thường 4 bào tử mọc ngoài basidium).",
+        "Ứng dụng & Tác hại: Lên men thực phẩm, kháng sinh Penicillin, axit citric, nấm đối kháng Trichoderma; Tác hại: độc tố Aflatoxin gây ung thư gan (A. flavus), bệnh nấm cây & người."
+      ],
+      answer: "• Sinh sản vô tính:\n- Nấm men: Nảy chồi (Saccharomyces) hoặc phân đôi (Schizosaccharomyces).\n- Nấm sợi: Bào tử đính nằm bên ngoài (Aspergillus, Penicillium), bào tử nang nằm trong túi (Rhizopus), bào tử đốt do sợi đứt đoạn, bào tử vách dày chống chịu bất lợi (Candida albicans).\n• Sinh sản hữu tính (3 giai đoạn: Tiếp hợp chất nguyên sinh → Tiếp hợp nhân → Giảm phân): Bào tử tiếp hợp (ngành Nấm tiếp hợp), Bào tử túi (thường 8 bào tử trong túi ascus - ngành Nấm túi), Bào tử đảm (thường 4 bào tử mọc bên ngoài đảm hình chùy - ngành Nấm đảm).\n• Ứng dụng & Tác hại: Ứng dụng lên men rượu bia, bánh mì (S. cerevisiae), nước tương (A. oryzae), sản xuất axit citric (A. niger), kháng sinh (P. chrysogenum), chế phẩm trừ nấm bệnh rễ (Trichoderma). Tác hại: A. flavus sinh độc tố Aflatoxin gây ung thư gan, mốc hỏng lương thực và gây bệnh nấm da/niêm mạc.",
+      followups: [
+        "Sự khác biệt cơ bản về vị trí hình thành giữa bào tử túi (ascospore) và bào tử đảm (basidiospore) là gì?",
+        "Tại sao nấm men Saccharomyces cerevisiae được gọi là vi sinh vật kỵ khí tùy nghi?"
+      ],
+      mistakes: [
+        "Nhầm số lượng bào tử điển hình: Bào tử túi thường 8 bào tử nằm trong túi; bào tử đảm thường 4 bào tử mọc ngoài đảm."
+      ]
+    },
+
+    // CHƯƠNG IV
+    {
+      id: "q13",
+      chapter: "B.IV. Vi tảo",
+      difficulty: "confuse",
+      question: "Phân biệt Vi tảo nhân thực (Microalgae) và Vi khuẩn lam (Cyanobacteria) theo 6 tiêu chí cơ bản.",
+      keywords: ["Nhân thực 80S vs Nhân sơ 70S", "Lục lạp có màng vs Thylakoid tự do", "Cellulose/Silica vs Peptidoglycan", "Phycobilin", "Cố định N2 (Heterocyst)"],
+      outline: [
+        "Tổ chức tế bào: Vi tảo là nhân thực (có màng nhân, ribosome 80S); Vi khuẩn lam là nhân sơ (ribosome 70S).",
+        "Bộ máy & Sắc tố quang hợp: Vi tảo nằm trong lục lạp (diệp lục a, b, c, carotenoid); Vi khuẩn lam nằm trên màng thylakoid tự do (diệp lục a + phycobilin).",
+        "Thành tế bào & Cố định N2: Vi tảo có thành cellulose/silica, không cố định được N2; Vi khuẩn lam có thành peptidoglycan kiểu Gram (-), nhiều loài có tế bào dị hình cố định N2."
+      ],
+      answer: "1. Tổ chức tế bào: Vi tảo là sinh vật nhân thực (có màng nhân, ribosome 80S); Vi khuẩn lam là sinh vật nhân sơ (chưa có màng nhân, ribosome 70S).\n2. Bộ máy quang hợp: Ở vi tảo nằm trong lục lạp có màng bao bọc; ở vi khuẩn lam nằm trên các màng thylakoid tự do trong tế bào chất.\n3. Thành tế bào: Vi tảo cấu tạo từ cellulose, pectin hoặc silica; Vi khuẩn lam cấu tạo từ peptidoglycan (cấu trúc kiểu vi khuẩn Gram âm).\n4. Sắc tố quang hợp: Vi tảo có diệp lục a (kết hợp b, c) và carotenoid; Vi khuẩn lam có diệp lục a kết hợp phycobilin (phycocyanin xanh lam, phycoerythrin đỏ).\n5. Khả năng cố định N2: Vi tảo KHÔNG có; Vi khuẩn lam CÓ (nhờ tế bào dị hình heterocyst chứa enzyme nitrogenase).\n6. Chất dự trữ: Vi tảo dự trữ tinh bột thật, dầu béo, chrysolaminarin; Vi khuẩn lam dự trữ tinh bột vi khuẩn lam (glycogen) và hạt cyanophycin.",
+      followups: [
+        "Tảo xoắn Spirulina thường được bán trên thị trường thực chất thuộc nhóm vi tảo nhân thực hay vi khuẩn lam?",
+        "Hạt pyrenoid trong lục lạp của vi tảo có chức năng gì?"
+      ],
+      mistakes: [
+        "Nhầm vi khuẩn lam là một ngành của vi tảo nhân thực.",
+        "Cho rằng vi tảo nhân thực có khả năng cố định nitơ khí quyển."
+      ]
+    },
+    {
+      id: "q14",
+      chapter: "B.IV. Vi tảo",
+      difficulty: "basic",
+      question: "Nêu đặc điểm nhận diện 4 nhóm vi tảo tiêu biểu (Tảo lục, Tảo silic, Tảo giáp, Tảo mắt) và giải thích hiện tượng tảo nở hoa (thủy triều đỏ).",
+      keywords: ["Tảo lục cellulose", "Tảo silic vỏ SiO2 2 mảnh", "Tảo giáp 2 roi vuông góc", "Tảo mắt màng phim pellicle hỗn dưỡng", "Phú dưỡng hóa N, P", "Cạn kiệt O2 & độc tố"],
+      outline: [
+        "4 nhóm vi tảo: Tảo lục (thành cellulose, diệp lục a, b); Tảo silic (vỏ cứng SiO2 2 mảnh úp hộp lồng, fucoxanthin); Tảo giáp (tấm giáp cellulose, 2 roi vuông góc); Tảo mắt (không thành tế bào, bọc màng phim pellicle, dinh dưỡng hỗn hợp).",
+        "Hiện tượng tảo nở hoa: Sự bùng nổ mật độ vi tảo/vi khuẩn lam do phú dưỡng hóa (dư thừa N, P).",
+        "Hậu quả: Che ánh sáng tầng đáy, vi khuẩn phân hủy xác tảo làm cạn kiệt O2 gây chết cá hàng loạt, tảo giáp tiết độc tố tích tụ trong nhuyễn thể gây ngộ độc."
+      ],
+      answer: "• 4 nhóm vi tảo tiêu biểu:\n- Tảo lục (Chlorophyta - Chlorella, Chlamydomonas): Thành cellulose, lục lạp xanh tươi chứa diệp lục a và b.\n- Tảo silic (Bacillariophyta - Navicula, Chaetoceros): Lớp vỏ cứng bằng silica (SiO2) gồm 2 mảnh úp khít như hộp lồng với hoa văn tinh xảo; chứa diệp lục a, c và sắc tố nâu vàng fucoxanthin.\n- Tảo giáp (Dinoflagellata - Alexandrium, Noctiluca): Vỏ bọc các tấm giáp cellulose cứng, có 2 roi bơi nằm trong hai rãnh vuông góc nhau; chứa diệp lục a, c và peridinin.\n- Tảo mắt (Euglenophyta - Euglena): Không có thành tế bào cứng, bao bọc bởi lớp màng phim (pellicle) mềm dẻo; có khả năng dinh dưỡng hỗn hợp (vừa quang tự dưỡng vừa dị dưỡng).\n• Hiện tượng tảo nở hoa (Algal bloom): Xảy ra khi nguồn nước bị phú dưỡng hóa (dư thừa N, P từ nước thải, phân bón) khiến vi tảo sinh sản bùng nổ. Hậu quả: che khuất ánh sáng tầng đáy; khi tảo chết bị vi khuẩn phân hủy làm cạn kiệt oxy hòa tan gây chết cá hàng loạt; nhiều loài tảo giáp tiết độc tố tích lũy trong nghêu, sò gây ngộ độc cho người.",
+      followups: [
+        "Trong nuôi cấy vi tảo công nghiệp, tại sao khi tảo quang hợp mạnh thì pH của môi trường nước lại tăng cao?",
+        "Nêu 3 ứng dụng nổi bật của vi tảo trong thực phẩm chức năng và năng lượng tái tạo?"
+      ],
+      mistakes: [
+        "Cho rằng tảo nở hoa gây chết cá trực tiếp do tảo hút hết oxy ban ngày (thực tế là do tảo chết đi bị vi khuẩn phân hủy tiêu thụ hết oxy hòa tan, kết hợp tảo hô hấp ban đêm)."
+      ]
+    },
+
+    // CHƯƠNG V
+    {
+      id: "q15",
+      chapter: "B.V. Động vật nguyên sinh",
+      difficulty: "deep",
+      question: "Trình bày đặc điểm cấu trúc tế bào, 4 hình thức vận động và cơ chế điều hòa áp suất thẩm thấu của Động vật nguyên sinh (Protozoa).",
+      keywords: ["Nhân thực đơn bào không thành tế bào", "Nhân lớn & nhân nhỏ", "Chân giả - Roi bơi - Lông bơi - Trùng bào tử", "Không bào co bóp", "Môi trường nhược trương nước ngọt"],
+      outline: [
+        "Cấu trúc: Nhân thực đơn bào, không có thành tế bào (bọc bởi màng sinh chất hoặc pellicle); Trùng lông bơi có 2 loại nhân (nhân lớn điều khiển dinh dưỡng, nhân nhỏ điều khiển sinh sản hữu tính).",
+        "4 hình thức vận động: Chân giả (Amoeba), Roi bơi (Euglena, Trypanosoma), Lông bơi (Paramecium), Không cơ quan vận động chuyên biệt (trùng bào tử Plasmodium).",
+        "Điều hòa áp suất thẩm thấu: Các loài nước ngọt (môi trường nhược trương) dùng không bào co bóp thu gom nước thừa và bơm tống ra ngoài theo chu kỳ để tránh vỡ tế bào."
+      ],
+      answer: "• Cấu trúc tế bào: Là sinh vật nhân thực đơn bào dị dưỡng, không có thành tế bào (bao bọc bởi màng sinh chất hoặc lớp màng phim pellicle giàu protein). Tế bào chất phân hóa thành ngoại chất và nội chất; có các bào quan chuyên hóa như không bào tiêu hóa, bào khẩu, bào giang và không bào co bóp. Đặc biệt trùng lông bơi có 2 loại nhân (nhân lớn điều khiển chuyển hóa, nhân nhỏ điều khiển sinh sản hữu tính).\n• 4 hình thức vận động: (1) Chân giả - pseudopodia (trùng biến hình Amoeba); (2) Roi bơi - flagella (Euglena, Trypanosoma); (3) Lông bơi - cilia (trùng giày Paramecium); (4) Không có cơ quan vận động chuyên biệt (trùng bào tử ký sinh nội bào như Plasmodium).\n• Điều hòa áp suất thẩm thấu: Ở loài sống trong nước ngọt (môi trường nhược trương), nước liên tục thẩm thấu vào tế bào; chúng sử dụng không bào co bóp thu gom nước thừa và bơm ra ngoài theo chu kỳ để tế bào không bị trương vỡ. Loài sống ở biển hoặc ký sinh trong máu (đẳng trương) thường không có không bào co bóp.",
+      followups: [
+        "Tại sao trùng sốt rét Plasmodium ký sinh trong máu người lại không cần không bào co bóp?",
+        "Hình thức sinh sản tiếp hợp ở trùng giày Paramecium có làm tăng số lượng cá thể không? Ý nghĩa của nó là gì?"
+      ],
+      mistakes: [
+        "Nói động vật nguyên sinh có thành tế bào bằng cellulose hoặc chitin.",
+        "Trả lời tiếp hợp ở trùng giày làm tăng gấp đôi số lượng cá thể (thực tế 2 cá thể tiếp hợp trao đổi vi nhân rồi tách ra vẫn là 2 cá thể, chỉ làm tăng biến dị tổ hợp)."
+      ]
+    },
+    {
+      id: "q16",
+      chapter: "B.V. Động vật nguyên sinh",
+      difficulty: "basic",
+      question: "Nêu vai trò của Động vật nguyên sinh trong lưới thức ăn vi sinh, xử lý nước thải và kể tên 4 bệnh ký sinh trùng nguy hiểm ở người do nhóm này gây ra.",
+      keywords: ["Điều hòa mật độ vi khuẩn", "Khoáng hóa N, P", "Bể bùn hoạt tính Aerotank", "Cộng sinh ruột mối Trichonympha", "Plasmodium - Entamoeba - Giardia - Trichomonas"],
+      outline: [
+        "Sinh thái & Môi trường: Ăn vi khuẩn/tảo giúp khống chế mật độ vi khuẩn, khoáng hóa giải phóng N, P và truyền năng lượng lên Rotifer, Daphnia; trong bể bùn hoạt tính (Aerotank) giúp làm trong nước thải.",
+        "Cộng sinh có ích: Trùng roi Trichonympha trong ruột mối tiết cellulase tiêu hóa gỗ; trùng lông bơi trong dạ cỏ trâu bò.",
+        "Tác hại gây bệnh: Plasmodium (sốt rét qua muỗi Anopheles), Entamoeba histolytica (kiết lỵ amip), Giardia lamblia (tiêu chảy), Trichomonas vaginalis (viêm sinh dục), Toxoplasma gondii."
+      ],
+      answer: "• Vai trò trong lưới thức ăn & Xử lý môi trường: Protozoa tiêu thụ vi khuẩn và vi tảo, giúp điều chỉnh mật độ vi khuẩn, khoáng hóa giải phóng N và P trở lại môi trường và truyền năng lượng lên bậc dinh dưỡng cao hơn (Rotifer, Daphnia). Trong bể xử lý nước thải sinh học (bể bùn hoạt tính Aerotank), trùng lông bơi ăn vi khuẩn lơ lửng giúp làm trong nước và là sinh vật chỉ thị chất lượng vận hành bể.\n• Vai trò cộng sinh: Trùng roi Trichonympha sống cộng sinh trong ruột mối tiết enzyme cellulase giúp mối tiêu hóa gỗ; trùng lông bơi trong dạ cỏ động vật nhai lại.\n• Tác hại gây bệnh ở người: Plasmodium spp. (bệnh sốt rét, truyền qua muỗi cái Anopheles); Entamoeba histolytica (bệnh lỵ amip, áp xe gan); Giardia lamblia (tiêu chảy, kém hấp thu); Trichomonas vaginalis (viêm đường sinh dục); Trypanosoma brucei (bệnh ngủ châu Phi qua ruồi xê-xê).",
+      followups: [
+        "Giai đoạn nào của trùng kiết lỵ Entamoeba histolytica có khả năng lây nhiễm từ người này sang người khác qua đường ăn uống?",
+        "Tại sao sự xuất hiện của trùng lông bơi bám cố định trong bể Aerotank lại là dấu hiệu tốt cho hệ thống xử lý nước thải?"
+      ],
+      mistakes: [
+        "Nhầm vật trung gian truyền bệnh sốt rét (muỗi Anopheles) với sốt xuất huyết Dengue (muỗi Aedes)."
+      ]
+    },
+
+    // CHƯƠNG VI
+    {
+      id: "q17",
+      chapter: "C.VI. Dinh dưỡng và chuyển hóa",
+      difficulty: "exact",
+      question: "Trình bày 3 nhu cầu dinh dưỡng cơ bản và phân biệt 4 kiểu dinh dưỡng chính của vi sinh vật dựa trên nguồn năng lượng, nguồn electron và nguồn carbon.",
+      keywords: ["Vật chất - Năng lượng - Electron", "Quang vô cơ tự dưỡng", "Quang hữu cơ dị dưỡng", "Hóa vô cơ tự dưỡng", "Hóa hữu cơ dị dưỡng"],
+      outline: [
+        "3 nhu cầu cơ bản: Vật chất (C, N, khoáng, nước), Năng lượng (ánh sáng hoặc phản ứng hóa học) và Electron (chất cho electron khử).",
+        "4 kiểu dinh dưỡng chính:\n1. Quang vô cơ tự dưỡng: Năng lượng ánh sáng, e- vô cơ, C từ CO2 (vi khuẩn lam, tảo).\n2. Quang hữu cơ dị dưỡng: Năng lượng ánh sáng, e- hữu cơ, C hữu cơ (vi khuẩn không chứa lưu huỳnh màu tía/lục).\n3. Hóa vô cơ tự dưỡng: Năng lượng oxy hóa chất vô cơ, e- vô cơ, C từ CO2 (vi khuẩn nitrat hóa Nitrosomonas, Nitrobacter).\n4. Hóa hữu cơ dị dưỡng: Năng lượng, e- và C đều từ chất hữu cơ (nấm, ĐVNS, đa số vi khuẩn)."
+      ],
+      answer: "• 3 nhu cầu dinh dưỡng cơ bản: Vật chất (C, N, khoáng, nước để xây dựng tế bào), Năng lượng (ánh sáng hoặc phản ứng hóa học) và Electron (chất cho electron trong phản ứng oxy hóa – khử).\n• 4 kiểu dinh dưỡng chính:\n1. Quang vô cơ tự dưỡng (Photoautotrophs): Nguồn năng lượng từ ánh sáng, nguồn electron từ chất vô cơ, nguồn carbon là CO2 (vd: vi khuẩn lam, vi tảo, vi khuẩn lưu huỳnh màu tía/lục).\n2. Quang hữu cơ dị dưỡng (Photoheterotrophs): Nguồn năng lượng từ ánh sáng, nguồn electron và carbon đều từ chất hữu cơ (vd: vi khuẩn không chứa lưu huỳnh màu tía Rhodospirillum và màu lục).\n3. Hóa vô cơ tự dưỡng (Chemoautotrophs): Năng lượng từ oxy hóa chất vô cơ, nguồn electron vô cơ, nguồn carbon là CO2 (vd: vi khuẩn nitrat hóa Nitrosomonas, Nitrobacter, vi khuẩn oxy hóa lưu huỳnh, vi khuẩn sắt).\n4. Hóa hữu cơ dị dưỡng (Chemoheterotrophs): Nguồn năng lượng, electron và carbon đều từ chất hữu cơ (vd: nấm men, nấm sợi, động vật nguyên sinh và đa số vi khuẩn).",
+      followups: [
+        "Vi khuẩn nitrat hóa (Nitrosomonas) lấy carbon từ đâu để tổng hợp chất hữu cơ của cơ thể?",
+        "Trình bày 5 cơ chế vận chuyển chất dinh dưỡng qua màng sinh chất của vi sinh vật?"
+      ],
+      mistakes: [
+        "Nhầm lẫn nguồn năng lượng với nguồn carbon (tự dưỡng/dị dưỡng dựa vào nguồn Carbon; quang/hóa dựa vào nguồn Năng lượng)."
+      ]
+    },
+    {
+      id: "q18",
+      chapter: "C.VI. Dinh dưỡng và chuyển hóa",
+      difficulty: "grill",
+      question: "Phân biệt Hô hấp hiếu khí, Hô hấp kỵ khí và Lên men ở vi sinh vật. Tại sao nói 'Hô hấp kỵ khí ≠ Lên men'?",
+      keywords: ["Chất nhận electron cuối cùng", "O2 vs Chất vô cơ khác O2 (NO3-, SO4 2-) vs Chất hữu cơ nội sinh", "Chuỗi chuyền electron", "Phosphoryl hóa oxy hóa vs mức cơ chất"],
+      outline: [
+        "Khẳng định: Hô hấp kỵ khí và lên men đều không dùng O2 nhưng bản chất hoàn toàn khác nhau.",
+        "Hô hấp hiếu khí: Chất nhận e- cuối là O2; có chuỗi chuyền electron; tạo ATP chủ yếu bằng phosphoryl hóa oxy hóa (hiệu suất cao).",
+        "Hô hấp kỵ khí: Chất nhận e- cuối là chất vô cơ khác O2 (NO3-, SO4 2-, Fe3+); VẪN CÓ chuỗi chuyền electron và tạo ATP qua phosphoryl hóa oxy hóa.",
+        "Lên men: Chất nhận e- cuối là chất hữu cơ nội sinh (pyruvat, acetaldehyd); KHÔNG có chuỗi chuyền electron; ATP chỉ tạo ra qua phosphoryl hóa mức cơ chất."
+      ],
+      answer: "• Hô hấp hiếu khí: Chất nhận electron cuối cùng là O2 (tạo H2O); có chuỗi chuyền electron trên màng; tạo nhiều ATP chủ yếu qua phosphoryl hóa oxy hóa (vd: Pseudomonas, Bacillus).\n• Hô hấp kỵ khí: Chất nhận electron cuối cùng là chất vô cơ khác O2 như NO3-, SO4 2-, Fe3+; VẪN CÓ chuỗi chuyền electron và tổng hợp ATP qua phosphoryl hóa oxy hóa (vd: Paracoccus denitrificans khử nitrat, Desulfovibrio khử sulfat).\n• Lên men: Không sử dụng chuỗi chuyền electron để chuyển electron đến chất nhận ngoài tế bào; chất nhận electron là chất hữu cơ nội sinh (pyruvat, acetaldehyd...); ATP được tạo ra chủ yếu từ phosphoryl hóa mức cơ chất nên hiệu suất thấp; sản phẩm tạo ethanol, acid lactic, CO2 (vd: Saccharomyces cerevisiae, Lactobacillus).",
+      followups: [
+        "Trình bày mối quan hệ hai chiều giữa Dị hóa (Catabolism) và Đồng hóa (Anabolism) đối với sự sinh trưởng của vi sinh vật?",
+        "Phân biệt vai trò của coenzyme NAD+/NADH và NADP+/NADPH trong chuyển hóa tế bào?"
+      ],
+      mistakes: [
+        "Đánh đồng hô hấp kỵ khí với lên men (quên rằng hô hấp kỵ khí vẫn có chuỗi chuyền electron và dùng chất nhận e- vô cơ ngoại sinh)."
+      ]
+    },
+
+    // CHƯƠNG VII
+    {
+      id: "q19",
+      chapter: "C.VII. Sinh trưởng và các yếu tố ảnh hưởng",
+      difficulty: "deep",
+      question: "Phân tích đường cong sinh trưởng 4 pha của vi sinh vật trong nuôi cấy không liên tục (Batch culture) và nêu ý nghĩa thực tiễn của từng pha.",
+      keywords: ["Hệ kín", "Pha tiềm phát (Lag)", "Pha lũy thừa (Log)", "Pha cân bằng (Stationary)", "Pha suy vong (Death)", "Chất chuyển hóa thứ cấp / Kháng sinh"],
+      outline: [
+        "Bản chất nuôi cấy mẻ (Batch): Hệ kín, không bổ sung dinh dưỡng mới, không rút bỏ sản phẩm chuyển hóa.",
+        "1. Pha tiềm phát (Lag): Thích nghi môi trường, tổng hợp mạnh RNA và enzyme cảm ứng, số tế bào chưa tăng (n = 0). Ý nghĩa: Cấy giống đang ở pha log giúp rút ngắn pha lag.",
+        "2. Pha lũy thừa (Log): Phân chia tối đa với tốc độ hằng định, tế bào đồng đều sinh lý. Ý nghĩa: Thu sinh khối, thử độ nhạy kháng sinh.",
+        "3. Pha cân bằng (Stationary): Số sinh ra ≈ số chết đi do cạn dinh dưỡng, tích lũy độc chất. Ý nghĩa: Thu hoạch chất chuyển hóa thứ cấp (kháng sinh, độc tố) và nội bào tử.",
+        "4. Pha suy vong (Death): Số chết vượt số sinh ra do tự phân giải (autolysis)."
+      ],
+      answer: "Trong nuôi cấy không liên tục (hệ kín không thêm dinh dưỡng, không rút dịch nuôi), quần thể trải qua 4 pha:\n1. Pha tiềm phát (Lag): Tế bào thích nghi môi trường mới, tổng hợp mạnh enzyme cảm ứng và RNA; số lượng tế bào chưa tăng. Ý nghĩa: Dùng giống cấy đang ở pha log để rút ngắn pha lag.\n2. Pha lũy thừa (Log): Tế bào phân chia nhanh nhất và đồng đều về sinh lý, thời gian thế hệ g nhỏ nhất. Ý nghĩa: Thời điểm vàng để thu sinh khối (men bánh mì, protein đơn bào), nghiên cứu sinh lý và thử tác dụng kháng sinh.\n3. Pha cân bằng (Stationary): Số tế bào sinh ra xấp xỉ số chết đi do cạn dinh dưỡng, tích lũy acid hữu cơ/ethanol và giảm O2. Ý nghĩa: Vi sinh vật tổng hợp mạnh các chất chuyển hóa thứ cấp (kháng sinh, độc tố) và hình thành nội bào tử → thời điểm thu hoạch kháng sinh.\n4. Pha suy vong (Death): Số tế bào chết tăng mạnh do cạn kiệt nguồn sống và enzyme tự phân giải (autolysis).",
+      followups: [
+        "Nêu các công thức tính số tế bào (Nt), số thế hệ (n), thời gian thế hệ (g) và tốc độ sinh trưởng riêng (μ)?",
+        "Tại sao kháng sinh Penicillin (nhóm β-lactam) chỉ tiêu diệt hiệu quả vi khuẩn đang ở pha lũy thừa (Log) mà ít tác dụng ở pha cân bằng?"
+      ],
+      mistakes: [
+        "Nói ở pha cân bằng vi khuẩn ngừng phân chia hoàn toàn (thực tế vẫn phân chia nhưng tốc độ sinh bằng tốc độ chết).",
+        "Nhầm thời điểm thu kháng sinh là ở pha lũy thừa (kháng sinh là chất chuyển hóa thứ cấp, thu tốt nhất ở cuối pha log – pha cân bằng)."
+      ]
+    },
+    {
+      id: "q20",
+      chapter: "C.VII. Sinh trưởng và các yếu tố ảnh hưởng",
+      difficulty: "confuse",
+      question: "Phân biệt nuôi cấy liên tục và nuôi cấy không liên tục. Trình bày các phương pháp đo sinh trưởng vi sinh vật (và hạn chế của từng phương pháp).",
+      keywords: ["Hệ mở vs Hệ kín", "Tốc độ pha loãng D = F/V", "Hiện tượng rửa trôi Washout", "Đếm trực tiếp KHV", "CFU/mL", "Độ đục OD600"],
+      outline: [
+        "Nuôi cấy liên tục vs Không liên tục: Liên tục là hệ mở (bổ sung dinh dưỡng mới vào và rút dịch nuôi ra với lưu lượng F như nhau), duy trì quần thể ở trạng thái ổn định (μ ≈ D = F/V), không có pha suy vong; nếu D quá cao gây rửa trôi (washout).",
+        "Các phép đo sinh trưởng:\n- Đếm trực tiếp bằng KHV/buồng đếm: Phản ánh tổng số tế bào nhưng không phân biệt tế bào sống và chết.\n- Đếm khuẩn lạc trên thạch (CFU/mL): Chỉ đếm tế bào sống tạo khuẩn lạc (nhưng 1 khuẩn lạc có thể từ 1 chuỗi tế bào).\n- Đo độ đục OD600: Nhanh, phản ánh sinh khối nhưng OD tăng không đồng nghĩa tế bào sống tăng (do đo cả xác tế bào chết)."
+      ],
+      answer: "• Nuôi cấy không liên tục vs Nuôi cấy liên tục:\n- Không liên tục: Hệ kín, môi trường biến đổi liên tục (cạn dinh dưỡng, tích lũy chất thải), đủ 4 pha sinh trưởng; dùng nghiên cứu quy luật sinh trưởng và thu chất chuyển hóa thứ cấp (kháng sinh).\n- Liên tục: Hệ mở, liên tục cấp môi trường mới (lưu lượng F) và rút dịch nuôi tương đương, giữ thể tích V, pH và nồng độ cơ chất ổn định. Quần thể duy trì ở pha lũy thừa trạng thái ổn định (μ ≈ D = F/V), không có pha suy vong; dùng sản xuất sinh khối và chất chuyển hóa sơ cấp (ethanol, axit amin). Lưu ý: Nếu tốc độ pha loãng D quá cao vượt μmax sẽ gây rửa trôi tế bào (washout).\n• Các phương pháp đo sinh trưởng:\n1. Đếm trực tiếp dưới kính hiển vi: Đo tổng số tế bào nhưng không phân biệt tế bào sống/chết.\n2. Đếm khuẩn lạc trên môi trường rắn (CFU/mL): Phản ánh số tế bào sống có khả năng phân chia.\n3. Đo mật độ quang (OD600) hoặc khối lượng khô: Nhanh, tiện lợi để theo dõi sinh khối nhưng không phân biệt tế bào sống hay chết.\n4. Đo hoạt động chuyển hóa (lượng O2 tiêu thụ, CO2 hoặc ATP tạo ra).",
+      followups: [
+        "Giải thích cơ sở khoa học của việc bảo quản thực phẩm bằng ướp muối/ngâm đường và muối chua rau quả?",
+        "Hiện tượng 'washout' (rửa trôi) trong bình nuôi cấy liên tục chemostat xảy ra khi nào?"
+      ],
+      mistakes: [
+        "Cho rằng đo độ đục OD600 chỉ đo được các tế bào vi khuẩn còn sống."
+      ]
+    },
+
+    // CHƯƠNG VIII
+    {
+      id: "q21",
+      chapter: "D.VIII. Đại cương, cấu trúc và phân loại virus",
+      difficulty: "grill",
+      question: "Trình bày bản chất sinh học đặc biệt của virus và phân biệt Virus, Vi sinh vật có cấu trúc tế bào, Viroid và Prion.",
+      keywords: ["Hai trạng thái sống/không sống", "Virion", "Ký sinh nội bào bắt buộc", "Viroid chỉ ARN vòng", "Prion chỉ Protein biến tính", "Bệnh bò điên"],
+      outline: [
+        "Bản chất sinh học 2 trạng thái: Ngoài tế bào chủ tồn tại dạng hạt virion trơ về chuyển hóa; khi vào tế bào chủ biểu hiện đặc tính sống (nhân lên, di truyền, biến dị).",
+        "Phân biệt 4 đối tượng:\n- VSV tế bào: Có cấu tạo tế bào, chứa cả DNA và RNA, tự trao đổi chất.\n- Virus: Vô bào, gồm lõi (DNA hoặc RNA) + vỏ capsid, ký sinh nội bào bắt buộc.\n- Viroid: Chỉ là phân tử RNA mạch đơn dạng vòng trần, không có vỏ protein, chủ yếu gây bệnh ở thực vật.\n- Prion: Chỉ là phân tử protein biến đổi cấu hình không gian, không có axit nucleic, gây bệnh thoái hóa thần kinh ở người và động vật."
+      ],
+      answer: "• Bản chất sinh học của virus: Virus là thực thể vô bào ký sinh nội bào bắt buộc, thể hiện 2 trạng thái:\n- Ngoài tế bào sống: Tồn tại dưới dạng hạt virus hoàn chỉnh (virion), không trao đổi chất, không sinh trưởng, không tự nhân lên.\n- Trong tế bào sống: Biểu hiện đặc tính của hệ thống sống, chiếm quyền điều khiển bộ máy tế bào chủ để tổng hợp axit nucleic và protein, nhân lên và biến dị.\n• Phân biệt Virus – Viroid – Prion – VSV tế bào:\n- VSV tế bào: Có cấu tạo tế bào, có cả DNA và RNA, tự trao đổi chất và sinh sản.\n- Virus: Chưa có cấu tạo tế bào, gồm lõi axit nucleic (DNA hoặc RNA) và vỏ protein capsid (có thể có vỏ ngoài), ký sinh nội bào bắt buộc.\n- Viroid: Chỉ gồm một phân tử RNA mạch đơn dạng vòng, không có vỏ capsid, gây bệnh chủ yếu ở thực vật.\n- Prion: Chỉ gồm phân tử protein bị biến đổi cấu hình không gian (không có axit nucleic), nhân lên bằng cách làm biến đổi cấu hình protein bình thường thành dạng prion, gây bệnh ở người và động vật (vd: bệnh bò điên).",
+      followups: [
+        "Vì sao nói virus nằm ở ranh giới giữa vật sống và vật không sống?",
+        "Prion không hề có DNA hay RNA, vậy nó làm cách nào để 'nhân lên' và gây bệnh truyền nhiễm?"
+      ],
+      mistakes: [
+        "Nhầm lẫn giữa Viroid (chỉ RNA trần gây bệnh thực vật) và Prion (chỉ protein không có axit nucleic)."
+      ]
+    },
+    {
+      id: "q22",
+      chapter: "D.VIII. Đại cương, cấu trúc và phân loại virus",
+      difficulty: "confuse",
+      question: "Trình bày cấu tạo một virion hoàn chỉnh và phân biệt Virus có màng bọc (Enveloped) với Virus không có màng bọc (Virus trần).",
+      keywords: ["Lõi axit nucleic", "Capsid - Capsomere", "Vỏ ngoài lipid kép & gai glycoprotein", "Độ bền dung môi hữu cơ", "Hòa màng vs Nhập bào", "Nảy chồi vs Ly giải"],
+      outline: [
+        "Cấu tạo virion: Bắt buộc gồm Lõi axit nucleic (DNA hoặc RNA) + Vỏ capsid (tạo từ các capsomere) = Nucleocapsid; một số có thêm vỏ ngoài (envelope) và enzyme đặc hiệu.",
+        "So sánh Virus có màng bọc vs Virus trần:\n- Cấu tạo: Có lớp lipid kép (nguồn gốc màng tế bào chủ) + gai glycoprotein vs Chỉ có capsid trần.\n- Độ bền: Kém bền với cồn, xà phòng, dung môi hữu cơ vs Bền vững cao ngoài môi trường.\n- Xâm nhập & Giải phóng: Hòa màng hoặc nhập bào, giải phóng bằng nảy chồi/xuất bào vs Nhập bào/bơm gen, giải phóng bằng phá vỡ (ly giải) tế bào chủ."
+      ],
+      answer: "• Cấu tạo chung của virion:\n1. Lõi axit nucleic: Chứa DNA hoặc RNA (mạch đơn/kép, thẳng/vòng, phân đoạn/không phân đoạn).\n2. Vỏ capsid: Cấu tạo từ các đơn vị protein capsomere bao bọc bảo vệ lõi, giữ hình dạng, mang kháng nguyên và giúp bám tế bào chủ (trừ virus có vỏ ngoài).\n3. Vỏ ngoài (Envelope - chỉ có ở một số virus): Lớp lipid kép lấy từ màng tế bào chủ gắn các gai glycoprotein đặc hiệu giúp nhận diện thụ thể và hòa màng.\n4. Protein sớm (enzyme sao chép), protein muộn (cấu trúc) và enzyme đặc hiệu (RdRp, phiên mã ngược, neuraminidase).\n• Phân biệt Virus có màng bọc và Virus trần:\n- Virus có màng bọc (Cúm, HIV, SARS-CoV-2): Kém bền với dung môi hữu cơ, chất tẩy rửa, xà phòng (do phá hủy lớp lipid); xâm nhập bằng hòa màng/nhập bào và giải phóng chủ yếu bằng nảy chồi.\n- Virus trần (Adenovirus, Poliovirus, Rotavirus): Bền vững hơn ngoài môi trường và đường tiêu hóa; xâm nhập bằng nhập bào hoặc bơm gen và thường giải phóng bằng cách phá vỡ làm chết tế bào chủ.",
+      followups: [
+        "Tại sao rửa tay bằng xà phòng lại diệt rất hiệu quả SARS-CoV-2 và virus cúm, nhưng lại ít làm bất hoạt được Poliovirus hay Norovirus?",
+        "Bộ gen phân đoạn của virus cúm A (8 đoạn RNA) mang lại lợi thế tiến hóa gì cho virus?"
+      ],
+      mistakes: [
+        "Cho rằng lớp lipid của vỏ ngoài virus do chính gen virus tự tổng hợp mới hoàn toàn (thực tế lớp lipid có nguồn gốc từ màng tế bào chủ)."
+      ]
+    },
+    {
+      id: "q23",
+      chapter: "D.VIII. Đại cương, cấu trúc và phân loại virus",
+      difficulty: "exact",
+      question: "Trình bày nguyên tắc phân nhóm Baltimore (7 nhóm virus) và phân biệt với hệ thống phân loại của ICTV.",
+      keywords: ["David Baltimore 1971", "Con đường tạo mRNA", "7 nhóm I đến VII", "ICTV phân loại thứ bậc", "Phát sinh chủng loại"],
+      outline: [
+        "Nguyên tắc Baltimore (1971): Dựa vào bản chất axit nucleic (DNA/RNA), cấu trúc mạch và con đường tạo ra mRNA để dịch mã protein → chia thành 7 nhóm.",
+        "7 nhóm: I (dsDNA), II (ssDNA), III (dsRNA), IV (+ssRNA), V (-ssRNA), VI (ssRNA-RT phiên mã ngược), VII (dsDNA-RT phiên mã ngược).",
+        "Khác biệt với ICTV: ICTV phân loại theo hệ thống thứ bậc (Bộ, Họ, Chi, Loài) kết hợp trình tự gen, quan hệ tiến hóa, hình thái cấu trúc và đặc điểm sinh học."
+      ],
+      answer: "• Nguyên tắc phân nhóm Baltimore (David Baltimore, 1971): Vì mọi virus đều bắt buộc phải tạo ra mRNA có thể dịch mã được bởi ribosome tế bào chủ, Baltimore phân loại virus thành 7 nhóm dựa trên bản chất bộ gen và cách thức tổng hợp mRNA:\n- Nhóm I: dsDNA (ADN mạch kép) — vd: Herpesvirus, Adenovirus, HPV.\n- Nhóm II: ssDNA (ADN mạch đơn) — vd: Parvovirus B19.\n- Nhóm III: dsRNA (ARN mạch kép) — vd: Rotavirus.\n- Nhóm IV: +ssRNA (ARN mạch đơn chiều dương) — vd: SARS-CoV-2, Poliovirus, Dengue.\n- Nhóm V: -ssRNA (ARN mạch đơn chiều âm) — vd: Virus cúm A, virus dại.\n- Nhóm VI: ssRNA-RT (ARN mạch đơn có phiên mã ngược) — vd: HIV.\n- Nhóm VII: dsDNA-RT (ADN mạch kép không hoàn chỉnh có phiên mã ngược) — vd: HBV.\n• Phân loại theo ICTV: Xây dựng danh pháp và hệ thống thứ bậc chuẩn quốc tế dựa trên sự kết hợp đa tiêu chí: trình tự axit nucleic, quan hệ phát sinh chủng loại (tiến hóa), hình thái capsid/vỏ ngoài, vật chủ và phương thức nhân lên.",
+      followups: [
+        "Sự khác nhau về khả năng dịch mã trực tiếp khi vừa vào tế bào chất giữa virus nhóm IV (+ssRNA) và nhóm V (-ssRNA) là gì?",
+        "Tại sao virus viêm gan B (HBV) có bộ gen là DNA nhưng lại được xếp vào nhóm VII có phiên mã ngược?"
+      ],
+      mistakes: [
+        "Đảo lộn thứ tự nhóm IV (+ssRNA) và nhóm V (-ssRNA) hoặc quên nhóm VII (dsDNA-RT)."
+      ]
+    },
+
+    // CHƯƠNG IX
+    {
+      id: "q24",
+      chapter: "D.IX. Cơ chế nhân lên, gây bệnh và vai trò của virus",
+      difficulty: "grill",
+      question: "Trình bày 5 giai đoạn trong chu trình nhân lên của virus và giải thích vai trò bắt buộc của enzyme RdRp và Reverse Transcriptase (phiên mã ngược).",
+      keywords: ["Hấp phụ - Xâm nhập - Sinh tổng hợp - Lắp ráp - Giải phóng", "RdRp khuôn RNA tổng hợp RNA", "Virus -ssRNA và dsRNA", "Reverse Transcriptase", "Provirus tích hợp"],
+      outline: [
+        "5 giai đoạn: (1) Hấp phụ (bám đặc hiệu thụ thể) → (2) Xâm nhập (hòa màng, nhập bào hoặc bơm gen) → (3) Sinh tổng hợp (sao chép gen + tổng hợp protein) → (4) Lắp ráp & trưởng thành → (5) Giải phóng (ly giải hoặc nảy chồi).",
+        "Vai trò RdRp (RNA-dependent RNA polymerase): Tổng hợp RNA từ khuôn RNA. Tế bào chủ không có enzyme này nên virus RNA (đặc biệt là -ssRNA và dsRNA) bắt buộc phải mang sẵn RdRp trong hạt virion.",
+        "Vai trò Reverse Transcriptase (phiên mã ngược): Tổng hợp DNA từ khuôn RNA (ở Retrovirus như HIV) tạo DNA provirus tích hợp vào bộ gen tế bào chủ."
+      ],
+      answer: "• 5 giai đoạn nhân lên của virus:\n1. Hấp phụ (Attachment): Protein/gai bề mặt virus nhận biết và gắn đặc hiệu vào thụ thể trên tế bào chủ.\n2. Xâm nhập (Penetration): Virus có màng bọc hòa màng hoặc nhập bào; virus trần nhập bào hoặc đưa axit nucleic vào trong; phage bơm DNA qua thành vi khuẩn và để vỏ capsid bên ngoài.\n3. Sinh tổng hợp (Biosynthesis): Chiếm bộ máy và nguyên liệu tế bào chủ để sao chép bộ gen virus và tổng hợp protein sớm, protein muộn.\n4. Lắp ráp & Trưởng thành (Assembly & Maturation): Đóng gói axit nucleic vào capsid tạo nucleocapsid và thu nhận vỏ ngoài (nếu có).\n5. Giải phóng (Release): Phá vỡ (ly giải) tế bào chủ hoặc nảy chồi/xuất bào.\n• Vai trò enzyme đặc hiệu:\n- RdRp (RNA-dependent RNA polymerase): Tổng hợp sợi RNA mới dựa trên khuôn RNA. Do tế bào chủ không có enzyme sao chép RNA từ khuôn RNA nên các virus nhóm -ssRNA (cúm, dại) và dsRNA (Rotavirus) bắt buộc phải mang theo RdRp trong hạt virus.\n- Reverse Transcriptase (Enzyme phiên mã ngược): Tổng hợp DNA từ khuôn RNA (vd: HIV tạo bản sao DNA tích hợp vào NST tế bào chủ dưới dạng provirus; HBV phiên mã ngược từ pgRNA tạo DNA bộ gen).",
+      followups: [
+        "Giải thích cơ sở phân tử của tính đặc hiệu ký chủ (Host specificity) và hướng mô (Tissue tropism) ở virus?",
+        "Phân biệt chu trình sinh tan (Lytic) và chu trình tiềm tan (Lysogenic) ở thể thực khuẩn (Bacteriophage)?"
+      ],
+      mistakes: [
+        "Cho rằng virus +ssRNA cũng bắt buộc phải mang sẵn enzyme RdRp trong hạt virion (thực tế +ssRNA dùng ngay bộ gen làm mRNA để ribosome chủ dịch mã tạo ra RdRp)."
+      ]
+    },
+    {
+      id: "q25",
+      chapter: "D.IX. Cơ chế nhân lên, gây bệnh và vai trò của virus",
+      difficulty: "exact",
+      question: "Trình bày đặc điểm cấu trúc, bộ gen, cơ chế nhân lên, đường lây truyền và phòng ngừa của 4 virus trọng điểm: HIV, HBV, Cúm A và SARS-CoV-2.",
+      keywords: ["HIV: gp120/CD4, 2 bản sao +ssRNA, RT/Integrase", "HBV: HBsAg, rcDNA → cccDNA → pgRNA", "Cúm A: HA/NA, 8 đoạn -ssRNA", "SARS-CoV-2: gai S/ACE2, +ssRNA 30kb"],
+      outline: [
+        "HIV: Màng bọc, gai gp120/gp41 gắn thụ thể CD4 + CCR5/CXCR4; 2 bản sao +ssRNA; dùng enzyme phiên mã ngược & integrase gắn provirus vào DNA tế bào lympho T CD4.",
+        "HBV: Màng bọc HBsAg, bộ gen rcDNA (dsDNA không hoàn chỉnh 3,2 kb); vào nhân sửa thành cccDNA → phiên mã pgRNA → phiên mã ngược thành DNA mới; gây viêm gan, xơ gan, ung thư gan.",
+        "Virus cúm A: Màng bọc có gai HA (bám acid sialic) và NA (giải phóng virus); bộ gen -ssRNA gồm 8 đoạn phân đoạn; nhân lên trong nhân tế bào.",
+        "SARS-CoV-2: Màng bọc, gai S gắn thụ thể ACE2; bộ gen +ssRNA không phân đoạn (~30 kb); nhân lên trong tế bào chất qua RdRp."
+      ],
+      answer: "• 1. HIV (Retrovirus): Màng bọc có gai gp120 (gắn thụ thể CD4 và đồng thụ thể CCR5/CXCR4) và gp41 (hòa màng); bộ gen gồm 2 bản sao +ssRNA. Enzyme phiên mã ngược tạo DNA, integrase tích hợp vào DNA tế bào T CD4 gây suy giảm miễn dịch (AIDS). Lây qua máu, tình dục, mẹ sang con. Phòng ngừa: tình dục an toàn, không dùng chung kim tiêm, PrEP/PEP, điều trị ARV.\n• 2. HBV (Viêm gan B): Màng bọc mang kháng nguyên HBsAg, lõi HBcAg; bộ gen DNA vòng mạch kép không hoàn chỉnh (rcDNA ~3,2 kb). Trong nhân tế bào gan tạo khuôn bền vững cccDNA, phiên mã ra pgRNA rồi dùng enzyme phiên mã ngược tạo DNA mới. Lây qua máu, tình dục, mẹ sang con. Phòng ngừa: tiêm vaccine HBV (đặc biệt mũi sơ sinh trong 24h).\n• 3. Virus cúm A: Màng bọc có gai HA (bám thụ thể acid sialic) và NA (cắt liên kết giải phóng virus mới); bộ gen -ssRNA gồm 8 đoạn (dễ tái tổ hợp tạo biến chủng mới); sao chép trong nhân tế bào. Lây qua đường hô hấp.\n• 4. SARS-CoV-2: Màng bọc có gai S gắn thụ thể ACE2; bộ gen +ssRNA không phân đoạn (~30 kb), dịch mã ngay tạo RdRp trong tế bào chất để nhân lên. Lây qua giọt bắn/khí dung hô hấp.",
+      followups: [
+        "Thuốc điều trị cúm Oseltamivir (Tamiflu) ức chế gai NA (Neuraminidase) thì sẽ chặn đứng giai đoạn nào của chu trình nhân lên của virus cúm?",
+        "Nêu đặc điểm bộ gen và đường lây truyền của Rotavirus, Virus dại, HPV, Virus Dengue và Poliovirus?"
+      ],
+      mistakes: [
+        "Nhầm thụ thể của HIV (CD4) với SARS-CoV-2 (ACE2).",
+        "Nhầm bộ gen của HBV là RNA (thực tế HBV là virus DNA có giai đoạn trung gian RNA tiền gen pgRNA)."
+      ]
+    },
+    {
+      id: "q26",
+      chapter: "D.IX. Cơ chế nhân lên, gây bệnh và vai trò của virus",
+      difficulty: "basic",
+      question: "Nêu đặc điểm bộ gen, phương thức lây truyền và biện pháp phòng ngừa của Virus dại, Rotavirus, Parvovirus B19, HPV, Dengue và Poliovirus; nêu ứng dụng của virus trong y học & CNSH.",
+      keywords: ["Dại: -ssRNA viên đạn", "Rotavirus: dsRNA 11 đoạn phân-miệng", "Parvovirus B19: ssDNA ban đỏ", "HPV 16/18: dsDNA vòng", "Dengue: +ssRNA muỗi Aedes", "Vector chuyển gen & Vaccine"],
+      outline: [
+        "Virus dại: Có màng bọc hình viên đạn, -ssRNA; xâm nhập thần kinh gây viêm não tử vong gần 100% khi phát bệnh; rửa vết cắn bằng xà phòng + tiêm vaccine/huyết thanh ngay.",
+        "Rotavirus (dsRNA 11 đoạn, virus trần) & Poliovirus (+ssRNA, virus trần): Lây qua đường phân – miệng, bền ngoài môi trường, phòng bằng vaccine và vệ sinh ăn uống.",
+        "HPV (dsDNA vòng, virus trần): HPV 16, 18 gây ung thư cổ tử cung; Parvovirus B19 (ssDNA trần) gây bệnh ban đỏ thứ năm & thiếu máu thai nhi; Dengue (+ssRNA có màng bọc) truyền qua muỗi Aedes aegypti.",
+        "Ứng dụng virus: Sản xuất vaccine, liệu pháp thực khuẩn thể (phage) diệt vi khuẩn kháng thuốc, virus tiêu hủy tế bào ung thư và vector chuyển gen."
+      ],
+      answer: "• Tóm tắt các virus tiêu biểu:\n- Virus dại: Có màng bọc hình viên đạn, -ssRNA không phân đoạn; di chuyển theo dây thần kinh lên não; lây qua vết cắn/nước bọt động vật. Phòng ngừa: rửa kỹ vết thương bằng xà phòng, tiêm phòng dại ngay sau phơi nhiễm.\n- Rotavirus: Virus trần 3 lớp capsid hình bánh xe, dsRNA 11 đoạn; gây tiêu chảy cấp ở trẻ nhỏ theo đường phân – miệng; phòng bằng uống vaccine Rota.\n- Poliovirus: Virus trần, +ssRNA; lây đường phân – miệng, phá hủy nơ-ron vận động gây liệt mềm cấp.\n- HPV: Virus trần, dsDNA vòng; lây qua tiếp xúc da/niêm mạc và tình dục; type 16, 18 nguy cơ cao gây ung thư cổ tử cung.\n- Parvovirus B19: Virus trần nhỏ, ssDNA; lây hô hấp/máu/mẹ-con, gây bệnh ban đỏ nhiễm khuẩn và tấn công tiền thân hồng cầu.\n- Virus Dengue: Có màng bọc, +ssRNA (4 type DENV 1–4); lây qua muỗi cái Aedes aegypti.\n• Ứng dụng: Sản xuất vaccine, sử dụng phage điều trị nhiễm khuẩn kháng kháng sinh, virus trị liệu ung thư và làm vector chuyển gen trong công nghệ sinh học.",
+      followups: [
+        "Tại sao vaccine uống phòng bại liệt (OPV) và Rotavirus lại kích thích miễn dịch niêm mạc ruột rất tốt?",
+        "Kể tên 7 con đường lây truyền chính của virus ở người?"
+      ],
+      mistakes: [
+        "Nhầm Rotavirus có màng bọc lipid (Rotavirus là virus trần nên cồn 70 độ kém hiệu quả hơn rửa tay xà phòng và nước)."
+      ]
+    },
+
+    // CHƯƠNG X
+    {
+      id: "q27",
+      chapter: "E.X. Sự phân bố vi sinh vật trong tự nhiên",
+      difficulty: "deep",
+      question: "Phân tích đặc điểm phân bố, tính không đồng nhất của vi môi trường đất và 4 chức năng chuyển hóa vật chất (C, N, P, S) của vi sinh vật đất.",
+      keywords: ["Tầng đất canh tác 10–20 cm", "Vùng rễ (Rhizosphere)", "Tính không đồng nhất vi môi trường", "Hòa tan photphat khó tan", "Mùn hóa"],
+      outline: [
+        "Phân bố: Vi khuẩn chiếm số lượng lớn nhất; tập trung dày ở tầng canh tác 10–20 cm và vùng rễ cây (rhizosphere) nhờ chất tiết hữu cơ từ rễ.",
+        "Tính không đồng nhất: Cấu trúc hạt đất, độ ẩm, pH và nồng độ O2 tạo ra các vi môi trường hiếu khí và kỵ khí đan xen ngay cạnh nhau.",
+        "4 chức năng chuyển hóa: (C) Phân giải xác hữu cơ thành CO2/CH4 và mùn; (N) Cố định N2, amôn hóa, nitrat hóa, phản nitrat hóa; (P) Khoáng hóa P hữu cơ và tiết axit hữu cơ hòa tan photphat khó tan; (S) Oxy hóa lưu huỳnh và khử sulfat."
+      ],
+      answer: "• Đặc điểm phân bố trong đất: Vi khuẩn chiếm số lượng lớn nhất. Mật độ vi sinh vật cao nhất ở tầng đất canh tác (10–20 cm) và tập trung cực mạnh ở vùng rễ (rhizosphere) do rễ cây tiết axit hữu cơ, đường, axit amin làm nguồn dinh dưỡng.\n• Tính không đồng nhất của vi môi trường đất: Đất gồm hạt khoáng, chất hữu cơ, khe nước và khe khí phân bố không đều tạo nên vô số vi môi trường khác biệt về O2, độ ẩm, pH. Ví dụ: mặt ngoài hạt đất thoáng khí có vi khuẩn nitrat hóa hiếu khí hoạt động, trong khi lõi hạt đất ngập nước thiếu O2 lại diễn ra quá trình phản nitrat hóa kỵ khí.\n• Chức năng chuyển hóa:\n- Carbon (C): Phân giải cellulose, tinh bột, protein thành CO2 (hiếu khí), CH4 (kỵ khí) và tạo mùn tăng độ phì nhiêu.\n- Nitơ (N): Thực hiện trọn vẹn chu trình N (cố định đạm, amôn hóa, nitrat hóa, phản nitrat hóa).\n- Photpho (P): Khoáng hóa P hữu cơ và tiết axit hữu cơ hòa tan các muối photphat khó tan thành H2PO4-, HPO4 2- cho cây hấp thụ (vd: Bacillus, Pseudomonas).\n- Lưu huỳnh (S): Oxy hóa lưu huỳnh và khử sulfat (Desulfovibrio).",
+      followups: [
+        "Tại sao mật độ vi sinh vật ở vùng rễ cây (rhizosphere) lại cao hơn gấp nhiều lần so với vùng đất xa rễ?",
+        "Vi sinh vật đất giúp cây trồng hấp thụ phân lân (Photpho) khó tan bằng cơ chế hóa học nào?"
+      ],
+      mistakes: [
+        "Chỉ nêu chức năng chuyển hóa C và N mà bỏ sót vai trò hòa tan photphat khó tan của vi sinh vật đất."
+      ]
+    },
+    {
+      id: "q28",
+      chapter: "E.X. Sự phân bố vi sinh vật trong tự nhiên",
+      difficulty: "basic",
+      question: "So sánh vi sinh vật sống tự do và vi sinh vật bám hạt trong môi trường nước; trình bày khái niệm, đặc điểm và ý nghĩa của Bioaerosol trong không khí.",
+      keywords: ["Sống tự do vs Bám hạt (Biofilm)", "Gradient ánh sáng & O2 theo độ sâu", "Bioaerosol (sol khí sinh học)", "Tia UV & thiếu nước", "Phát tán mầm bệnh & dị ứng"],
+      outline: [
+        "Môi trường nước: Nhóm sống tự do trôi nổi/bơi theo ánh sáng và O2 (Chlorella, Anabaena); nhóm bám hạt tập trung trên cặn lơ lửng giàu dinh dưỡng tạo biofilm (Pseudomonas, Bacillus), bên trong hạt có gradient O2.",
+        "Gradient độ sâu: Ánh sáng giảm dần theo độ sâu quyết định phân tầng tảo/vi khuẩn lam; O2 quyết định vùng hiếu khí tầng mặt và kỵ khí tầng đáy.",
+        "Không khí & Bioaerosol: Không khí không phải môi trường sinh trưởng (thiếu nước, dinh dưỡng, có tia UV) mà là môi trường phát tán. Bioaerosol là các hạt/giọt lơ lửng mang VSV, bào tử nấm, virus phát tán mầm bệnh và chất gây dị ứng."
+      ],
+      answer: "• Môi trường nước:\n- VSV sống tự do: Tồn tại trực tiếp trong khối nước (Chlorella, Anabaena), phân bố phụ thuộc ánh sáng, O2 và dinh dưỡng; quang hợp tạo O2 và làm sạch nước.\n- VSV bám hạt: Bám trên hạt bùn, mảnh vụn hữu cơ lơ lửng (Pseudomonas, Bacillus), giàu dinh dưỡng nên dễ hình thành màng sinh học (biofilm) và xuất hiện chênh lệch O2 từ ngoài vào trong hạt.\n- Gradient môi trường: Cường độ ánh sáng và nồng độ O2 giảm theo độ sâu quy định sự phân tầng giữa nhóm quang hợp/hiếu khí tầng trên và nhóm kỵ khí tầng đáy.\n• Môi trường không khí & Bioaerosol:\n- Vi sinh vật trong không khí có nguồn gốc từ bụi đất, giọt bắn nước, hô hấp người/động vật và bào tử thực vật/nấm. Chúng không sinh trưởng được trong không khí do thiếu nước, dinh dưỡng và chịu tia UV, chỉ tồn tại nhờ dạng bào tử/cấu trúc chống chịu.\n- Bioaerosol (sol khí sinh học): Là các hạt rắn hoặc giọt lỏng siêu nhỏ lơ lửng mang vi khuẩn, bào tử nấm, virus; giúp phát tán vi sinh vật giữa các hệ sinh thái nhưng cũng là nguồn lây truyền bệnh đường hô hấp và gây dị ứng.",
+      followups: [
+        "Tại sao không khí được coi là môi trường phát tán chứ không phải môi trường sinh trưởng của vi sinh vật?",
+        "Những dạng vi sinh vật nào thường tồn tại được lâu nhất trong không khí dưới bức xạ UV?"
+      ],
+      mistakes: [
+        "Nói vi sinh vật sinh sản mạnh mẽ trong không khí ẩm."
+      ]
+    },
+
+    // CHƯƠNG XI
+    {
+      id: "q29",
+      chapter: "E.XI. Các chu trình sinh địa hóa",
+      difficulty: "grill",
+      question: "Trình bày đầy đủ 5 quá trình chính trong chu trình Nitrogen (Nitơ), các nhóm vi sinh vật đại diện và điều kiện oxy của từng quá trình.",
+      keywords: ["Cố định N2 (Nitrogenase kỵ O2)", "Amôn hóa", "Nitrat hóa (Nitrosomonas, Nitrospira - hiếu khí)", "Phản nitrat hóa (Pseudomonas - kỵ khí)", "Anammox"],
+      outline: [
+        "1. Cố định N2 (N2 → NH3/NH4+): Rhizobium, Azotobacter, vi khuẩn lam; cần enzyme nitrogenase rất nhạy cảm với O2 (cần điều kiện kỵ khí hoặc tế bào dị hình bảo vệ).",
+        "2. Amôn hóa (N hữu cơ → NH4+): Nhiều vi khuẩn và nấm phân giải protein/axit nucleic (hiếu khí và kỵ khí).",
+        "3. Nitrat hóa (NH4+ → NO2- → NO3-): Bắt buộc hiếu khí; Nitrosomonas oxy hóa NH4+ thành NO2-, Nitrospira/Nitrobacter oxy hóa NO2- thành NO3-.",
+        "4. Phản nitrat hóa (NO3- → N2O, N2): Kỵ khí; Pseudomonas, Paracoccus dùng NO3- làm chất nhận e- cuối cùng trả N2 về khí quyển (nhưng làm mất đạm đất).",
+        "5. Anammox: Vi khuẩn Planctomycetota kết hợp trực tiếp NH4+ và NO2- thành N2 trong điều kiện kỵ khí."
+      ],
+      answer: "Chu trình Nitrogen gồm các quá trình liên kết chặt chẽ:\n1. Cố định nitrogen (N2 → NH3/NH4+): Do Rhizobium (cộng sinh cây họ Đậu), Azotobacter (sống tự do), vi khuẩn lam thực hiện nhờ enzyme nitrogenase. Vì nitrogenase bị bất hoạt bởi O2 nên quá trình này đòi hỏi môi trường kỵ khí hoặc cơ chế bảo vệ đặc biệt (leghemoglobin, tế bào dị hình heterocyst).\n2. Đồng hóa nitrogen: Vi sinh vật và thực vật hấp thu NH4+, NO3- để tổng hợp protein, axit nucleic.\n3. Amôn hóa (N hữu cơ → NH4+): Vi khuẩn và nấm phân giải xác sinh vật, chất thải chứa nitơ (diễn ra cả hiếu khí và kỵ khí).\n4. Nitrat hóa (NH4+ → NO2- → NO3-): Diễn ra trong đất/nước thoáng khí (hiếu khí nghiêm ngặt) qua 2 bước: vi khuẩn Nitrosomonas oxy hóa NH4+ thành NO2-; sau đó Nitrospira (hoặc Nitrobacter) oxy hóa NO2- thành NO3- cho cây dễ hấp thụ.\n5. Phản nitrat hóa (NO3- → N2O → N2): Diễn ra trong đất ngập nước kỵ khí, do vi khuẩn hô hấp kỵ khí (Pseudomonas, Paracoccus) dùng NO3- làm chất nhận electron cuối cùng, khép kín chu trình trả N2 về khí quyển (tuy nhiên làm mất đạm của đất và sinh khí nhà kính N2O). Ngoài ra còn có quá trình Anammox (Planctomycetota) chuyển kỵ khí NH4+ + NO2- → N2.",
+      followups: [
+        "Tại sao khi ruộng lúa bị ngập úng kéo dài thì đất lại bị nghèo đạm (mất phân bón nitrat) và phát thải khí nhà kính?",
+        "Cây họ Đậu và vi khuẩn Rhizobium đã phối hợp với nhau như thế nào để bảo vệ enzyme nitrogenase khỏi bị oxy phá hủy?"
+      ],
+      mistakes: [
+        "Nhầm lẫn điều kiện oxy: Nitrat hóa cần giàu O2 (hiếu khí), còn Phản nitrat hóa xảy ra khi thiếu O2 (kỵ khí).",
+        "Đảo ngược vai trò của Nitrosomonas (tạo NO2-) và Nitrospira/Nitrobacter (tạo NO3-)."
+      ]
+    },
+    {
+      id: "q30",
+      chapter: "E.XI. Các chu trình sinh địa hóa",
+      difficulty: "deep",
+      question: "Trình bày mối liên hệ giữa các quá trình chuyển hóa trong chu trình Carbon và chu trình Sulfur; nêu ý nghĩa sinh thái của các chu trình này.",
+      keywords: ["Cố định CO2 - Khoáng hóa - Sinh CH4 (Archaea) - Oxy hóa CH4", "Oxy hóa lưu huỳnh (Acidithiobacillus)", "Khử sulfat (Desulfovibrio → H2S)", "Khí nhà kính & pH đất"],
+      outline: [
+        "Chu trình Carbon: Quang/hóa tự dưỡng cố định CO2 → chất hữu cơ → vi khuẩn/nấm phân giải thành CO2 (hiếu khí) hoặc CH4 do Archaea sinh methane (kỵ khí) → vi khuẩn oxy hóa methane chuyển CH4 thành CO2 giảm khí nhà kính.",
+        "Chu trình Sulfur: Phân giải protein chứa S → H2S/S0 → vi khuẩn oxy hóa lưu huỳnh (Acidithiobacillus) tạo SO4 2- cho cây (đồng thời tạo H+ làm chua đất) → vi khuẩn khử sulfat (Desulfovibrio) hô hấp kỵ khí tạo H2S.",
+        "Ý nghĩa sinh thái: Tuần hoàn vật chất, duy trì nguồn dinh dưỡng cho thực vật, điều hòa khí hậu (CO2, CH4, N2O) và pH môi trường đất/nước."
+      ],
+      answer: "• Chu trình Carbon (CO2 → Chất hữu cơ → CO2 hoặc CH4 → CO2):\n- Cố định carbon: Vi khuẩn lam, vi tảo quang tự dưỡng chuyển CO2 thành chất hữu cơ.\n- Phân giải & khoáng hóa: Vi khuẩn và nấm phân hủy xác hữu cơ trả lại CO2.\n- Sinh methane (CH4): Trong môi trường kỵ khí (đầm lầy, ruộng lúa, ruột động vật nhai lại), Archaea sinh methane chuyển CO2 + 4H2 → CH4 + 2H2O hoặc CH3COOH → CH4 + CO2.\n- Oxy hóa methane: Vi khuẩn oxy hóa methane ở vùng có O2 tiêu thụ CH4 tạo CO2, giúp giảm phát thải khí nhà kính mạnh vào khí quyển.\n• Chu trình Sulfur (S hữu cơ → H2S/S0 → SO4 2- → H2S):\n- Phân giải S hữu cơ từ protein giải phóng H2S.\n- Oxy hóa lưu huỳnh (hiếu khí): Vi khuẩn Acidithiobacillus, vi khuẩn lưu huỳnh màu lục/tía oxy hóa H2S, S0 thành SO4 2- cho thực vật hấp thụ (quá trình này sinh H+ có thể làm giảm pH/chua đất).\n- Khử sulfat (kỵ khí): Vi khuẩn Desulfovibrio, Desulfotomaculum dùng SO4 2- làm chất nhận electron cuối cùng tạo H2S (có thể gây độc và ăn mòn kim loại).\n• Ý nghĩa sinh thái: Duy trì vòng tuần hoàn vật chất khép kín, tái tạo dinh dưỡng cho hệ sinh thái và điều hòa khí hậu Trái Đất.",
+      followups: [
+        "Quá trình oxy hóa lưu huỳnh của vi khuẩn Acidithiobacillus ảnh hưởng như thế nào đến độ pH của đất (liên hệ đất phèn)?",
+        "Nhóm vi sinh vật nào thực hiện quá trình sinh khí methane (CH4) trong điều kiện kỵ khí: Vi khuẩn thật hay Cổ khuẩn?"
+      ],
+      mistakes: [
+        "Gọi nhóm sinh khí methane là 'vi khuẩn sinh methane' (chính xác là Cổ khuẩn - Archaea sinh methane).",
+        "Quên tác động làm giảm pH đất của quá trình oxy hóa lưu huỳnh."
+      ]
+    }
+  ]
+};
+
+/* =========================================================================
+   2. QUẢN LÝ TRẠNG THÁI & LOCALSTORAGE
+   ========================================================================= */
+const STORAGE_KEY = "oralmaster_vsv_data_v1";
+
+const DIFF_LABELS = {
+  basic: { text: "Câu hỏi cơ bản", cls: "badge-diff-basic" },
+  deep: { text: "Cần hiểu sâu", cls: "badge-diff-deep" },
+  confuse: { text: "Dễ nhầm lẫn", cls: "badge-diff-confuse" },
+  grill: { text: "Hay bị hỏi xoáy", cls: "badge-diff-grill" },
+  exact: { text: "Học thuộc chính xác", cls: "badge-diff-exact" }
+};
+
+let appState = loadState();
+let practicePool = [];
+let practiceIdx = 0;
+let onlyWeakMode = false;
+let onlyFavMode = false;
+
+let examSession = null;
+let examTimerInterval = null;
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved && Array.isArray(saved.decks) && saved.decks.length > 0) {
+      return saved;
+    }
+  } catch (e) {}
+  return {
+    theme: "light",
+    activeDeckId: DEFAULT_DECK.id,
+    decks: [JSON.parse(JSON.stringify(DEFAULT_DECK))],
+    progress: {}, // { [qId]: { status: 'mastered'|'review'|'unlearned', fav: boolean } }
+    examHistory: []
+  };
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+}
+
+function getActiveDeck() {
+  return appState.decks.find(d => d.id === appState.activeDeckId) || appState.decks[0];
+}
+
+function getQMeta(qId) {
+  if (!appState.progress[qId]) {
+    appState.progress[qId] = { status: "unlearned", fav: false };
+  }
+  return appState.progress[qId];
+}
+
+/* =========================================================================
+   3. GIAO DIỆN & ĐIỀU HƯỚNG
+   ========================================================================= */
+function applyTheme() {
+  document.documentElement.setAttribute("data-theme", appState.theme);
+}
+
+function toggleTheme() {
+  appState.theme = appState.theme === "light" ? "dark" : "light";
+  applyTheme();
+  saveState();
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll(".tab-view").forEach(el => el.classList.add("hidden"));
+  document.getElementById("tab-" + tabName).classList.remove("hidden");
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tab === tabName);
+  });
+
+  // Đóng sidebar mobile nếu đang mở
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("sidebarOverlay").classList.remove("show");
+
+  if (tabName === "dashboard") renderDashboard();
+  if (tabName === "practice") { buildPracticePool(); renderPracticeQuestion(); }
+  if (tabName === "exam") populateExamChapters();
+  if (tabName === "hard") renderHardSection("all");
+  if (tabName === "bank") renderBank();
+}
+
+function renderDeckSelector() {
+  const sel = document.getElementById("deckSelector");
+  sel.innerHTML = appState.decks.map(d =>
+    `<option value="${d.id}" ${d.id === appState.activeDeckId ? "selected" : ""}>${escapeHtml(d.name)}</option>`
+  ).join("");
+}
+
+function getChapters(deck) {
+  return [...new Set(deck.questions.map(q => q.chapter))];
+}
+
+function populateChapterSelects() {
+  const deck = getActiveDeck();
+  const chapters = getChapters(deck);
+  const options = `<option value="all">Tất cả các chương (${deck.questions.length} câu)</option>` +
+    chapters.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+
+  document.getElementById("pracChapterFilter").innerHTML = options;
+  document.getElementById("bankChapterFilter").innerHTML = options;
+  document.getElementById("examChapterSelect").innerHTML = options;
+}
+
+/* =========================================================================
+   4. DASHBOARD TIẾN ĐỘ
+   ========================================================================= */
+function renderDashboard() {
+  const deck = getActiveDeck();
+  document.getElementById("dashDeckTitle").textContent = "Học phần: " + deck.name;
+
+  const total = deck.questions.length;
+  let mastered = 0, review = 0, unlearned = 0;
+
+  const chapterStats = {};
+  deck.questions.forEach(q => {
+    const st = getQMeta(q.id).status;
+    if (!chapterStats[q.chapter]) chapterStats[q.chapter] = { total: 0, weak: 0 };
+    chapterStats[q.chapter].total++;
+
+    if (st === "mastered") mastered++;
+    else if (st === "review") { review++; chapterStats[q.chapter].weak++; }
+    else { unlearned++; chapterStats[q.chapter].weak++; }
+  });
+
+  const learned = mastered + review;
+  const rate = total > 0 ? Math.round((mastered / total) * 100) : 0;
+
+  document.getElementById("statTotal").textContent = total;
+  document.getElementById("statMastered").textContent = mastered;
+  document.getElementById("statReview").textContent = review;
+  document.getElementById("statUnlearned").textContent = unlearned;
+  document.getElementById("statRate").textContent = rate + "%";
+  document.getElementById("progressCaption").textContent = `${learned}/${total} câu đã luyện qua`;
+
+  if (total > 0) {
+    document.getElementById("barMastered").style.width = (mastered / total * 100) + "%";
+    document.getElementById("barReview").style.width = (review / total * 100) + "%";
+    document.getElementById("barUnlearned").style.width = (unlearned / total * 100) + "%";
+  }
+
+  // Chủ đề còn yếu
+  const weakChapters = Object.entries(chapterStats)
+    .filter(([, s]) => s.weak > 0)
+    .sort((a, b) => (b[1].weak / b[1].total) - (a[1].weak / a[1].total))
+    .slice(0, 5);
+
+  const weakEl = document.getElementById("weakTopicsList");
+  if (weakChapters.length === 0) {
+    weakEl.innerHTML = `<p style="color:var(--success);font-weight:600;">🎉 Tuyệt vời! Bạn đã thuộc toàn bộ các chương.</p>`;
+  } else {
+    weakEl.innerHTML = weakChapters.map(([chap, s]) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);gap:10px;">
+        <span style="color:var(--text);font-weight:500;">${escapeHtml(chap)}</span>
+        <span class="badge badge-diff-grill">Còn ${s.weak}/${s.total} câu</span>
+      </div>
+    `).join("");
+  }
+
+  // Lịch sử thi thử
+  const histEl = document.getElementById("examHistoryList");
+  if (appState.examHistory.length === 0) {
+    histEl.innerHTML = `<p>Chưa có lượt thi thử nào. Hãy vào mục <strong>Mô phỏng thi vấn đáp</strong> để kiểm tra phản xạ!</p>`;
+  } else {
+    histEl.innerHTML = appState.examHistory.slice(0, 6).map(h => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);gap:10px;">
+        <div>
+          <strong style="color:var(--text);">${escapeHtml(h.deckName)}</strong>
+          <div style="font-size:12px;">${h.date} • ${h.count} câu</div>
+        </div>
+        <span class="badge ${h.percent >= 75 ? 'badge-diff-exact' : 'badge-diff-confuse'}">${h.score}/${h.maxScore}đ (${h.percent}%)</span>
+      </div>
+    `).join("");
+  }
+}
+
+/* =========================================================================
+   5. CHẾ ĐỘ LUYỆN TẬP TỪNG CÂU
+   ========================================================================= */
+function buildPracticePool(keepOrder = false) {
+  const deck = getActiveDeck();
+  const chap = document.getElementById("pracChapterFilter").value;
+  const diff = document.getElementById("pracDiffFilter").value;
+
+  let list = deck.questions.filter(q => {
+    const meta = getQMeta(q.id);
+    if (chap !== "all" && q.chapter !== chap) return false;
+    if (diff !== "all" && q.difficulty !== diff) return false;
+    if (onlyWeakMode && meta.status === "mastered") return false;
+    if (onlyFavMode && !meta.fav) return false;
+    return true;
+  });
+
+  if (!keepOrder) {
+    practicePool = list;
+    practiceIdx = 0;
+  } else {
+    practicePool = list;
+    if (practiceIdx >= practicePool.length) practiceIdx = Math.max(0, practicePool.length - 1);
+  }
+}
+
+function hidePracticeReveals() {
+  ["pracKeywordsBox", "pracOutlineBox", "pracAnswerBox", "pracFollowupBox"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+}
+
+function renderPracticeQuestion() {
+  hidePracticeReveals();
+  const counterEl = document.getElementById("pracCounter");
+
+  if (practicePool.length === 0) {
+    counterEl.textContent = "Câu 0 / 0";
+    document.getElementById("pracQuestion").textContent = "Không có câu hỏi nào phù hợp với bộ lọc hiện tại.";
+    return;
+  }
+
+  const q = practicePool[practiceIdx];
+  const meta = getQMeta(q.id);
+  const diffInfo = DIFF_LABELS[q.difficulty] || DIFF_LABELS.basic;
+
+  counterEl.textContent = `Câu ${practiceIdx + 1} / ${practicePool.length}`;
+  document.getElementById("pracChapterBadge").textContent = q.chapter;
+  const diffBadge = document.getElementById("pracDiffBadge");
+  diffBadge.textContent = diffInfo.text;
+  diffBadge.className = "badge " + diffInfo.cls;
+
+  document.getElementById("pracFavBtn").textContent = meta.fav ? "⭐ Đã yêu thích" : "☆ Yêu thích";
+  document.getElementById("pracQuestion").textContent = q.question;
+
+  // Keywords
+  document.getElementById("pracKeywords").innerHTML = (q.keywords || [])
+    .map(k => `<span class="kw-chip">${escapeHtml(k)}</span>`).join("");
+
+  // Outline
+  document.getElementById("pracOutline").innerHTML = (q.outline || [])
+    .map(o => `<li>${escapeHtml(o)}</li>`).join("");
+
+  // Answer & Mistakes
+  document.getElementById("pracAnswer").textContent = q.answer || "";
+  document.getElementById("pracMistakes").innerHTML = (q.mistakes && q.mistakes.length)
+    ? q.mistakes.map(m => `<li>${escapeHtml(m)}</li>`).join("")
+    : "<li>Trình bày đúng trọng tâm, tránh nói lan man lạc đề.</li>";
+
+  // Followups
+  document.getElementById("pracFollowups").innerHTML = (q.followups && q.followups.length)
+    ? q.followups.map(f => `<li><strong>Giám khảo:</strong> "${escapeHtml(f)}"</li>`).join("")
+    : "<li>Bạn có thể lấy một ví dụ thực tiễn minh họa cho nội dung trên không?</li>";
+
+  // Highlight active status button
+  document.querySelectorAll("#practiceCard [data-status]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.status === meta.status);
+  });
+}
+
+/* =========================================================================
+   6. MÔ PHỎNG THI VẤN ĐÁP (CÓ ĐỒNG HỒ & TỰ CHẤM)
+   ========================================================================= */
+function populateExamChapters() {
+  populateChapterSelects();
+}
+
+function startExam() {
+  const deck = getActiveDeck();
+  const chap = document.getElementById("examChapterSelect").value;
+  const count = Math.max(1, parseInt(document.getElementById("examCountInput").value, 10) || 5);
+  const timePerQ = Math.max(15, parseInt(document.getElementById("examTimeInput").value, 10) || 90);
+  const includeFollowup = document.getElementById("examIncludeFollowup").checked;
+
+  let candidates = deck.questions.filter(q => chap === "all" || q.chapter === chap);
+  if (candidates.length === 0) {
+    alert("Không có câu hỏi nào trong phạm vi đã chọn!");
+    return;
+  }
+
+  // Xáo trộn Fisher-Yates không lặp
+  const shuffled = [...candidates];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  const selected = shuffled.slice(0, Math.min(count, shuffled.length));
+
+  examSession = {
+    questions: selected,
+    idx: 0,
+    timePerQ,
+    includeFollowup,
+    results: [] // { q, score }
+  };
+
+  document.getElementById("examSetupCard").classList.add("hidden");
+  document.getElementById("examResultCard").classList.add("hidden");
+  document.getElementById("examActiveCard").classList.remove("hidden");
+
+  renderExamStep();
+}
+
+function renderExamStep() {
+  clearInterval(examTimerInterval);
+  const q = examSession.questions[examSession.idx];
+  const diffInfo = DIFF_LABELS[q.difficulty] || DIFF_LABELS.basic;
+
+  document.getElementById("examProgressBadge").textContent = `Câu ${examSession.idx + 1} / ${examSession.questions.length}`;
+  const diffBadge = document.getElementById("examDiffBadge");
+  diffBadge.textContent = diffInfo.text;
+  diffBadge.className = "badge " + diffInfo.cls;
+
+  document.getElementById("examChapterLabel").textContent = q.chapter;
+  document.getElementById("examQuestionText").textContent = q.question;
+
+  // Khóa đáp án trước khi trả lời
+  document.getElementById("examBeforeFinish").classList.remove("hidden");
+  document.getElementById("examHintBox").classList.add("hidden");
+  document.getElementById("examAfterFinish").classList.add("hidden");
+
+  document.getElementById("examKeywords").innerHTML = (q.keywords || [])
+    .map(k => `<span class="kw-chip">${escapeHtml(k)}</span>`).join("");
+  document.getElementById("examOutline").innerHTML = (q.outline || [])
+    .map(o => `<li>${escapeHtml(o)}</li>`).join("");
+  document.getElementById("examAnswer").textContent = q.answer || "";
+
+  const fuSec = document.getElementById("examFollowupSection");
+  if (examSession.includeFollowup && q.followups && q.followups.length > 0) {
+    fuSec.classList.remove("hidden");
+    const randFu = q.followups[Math.floor(Math.random() * q.followups.length)];
+    document.getElementById("examFollowupQ").textContent = `"${randFu}"`;
+  } else {
+    fuSec.classList.add("hidden");
+  }
+
+  // Bắt đầu đếm ngược
+  let remaining = examSession.timePerQ;
+  updateTimerDisplay(remaining);
+  examTimerInterval = setInterval(() => {
+    remaining--;
+    updateTimerDisplay(remaining);
+    if (remaining <= 0) {
+      clearInterval(examTimerInterval);
+      revealExamAnswer();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay(sec) {
+  const s = Math.max(0, sec);
+  const mins = String(Math.floor(s / 60)).padStart(2, "0");
+  const secs = String(s % 60).padStart(2, "0");
+  document.getElementById("examTimerDisplay").textContent = `${mins}:${secs}`;
+  document.getElementById("examTimerBox").classList.toggle("danger", s <= 15);
+}
+
+function revealExamAnswer() {
+  clearInterval(examTimerInterval);
+  document.getElementById("examBeforeFinish").classList.add("hidden");
+  document.getElementById("examAfterFinish").classList.remove("hidden");
+}
+
+function gradeExamQuestion(score) {
+  const q = examSession.questions[examSession.idx];
+  examSession.results.push({ q, score });
+
+  // Tự động cập nhật trạng thái học tập dựa trên điểm thi
+  const meta = getQMeta(q.id);
+  if (score === 2) meta.status = "mastered";
+  else if (score === 1) meta.status = "review";
+  else meta.status = "unlearned";
+  saveState();
+
+  examSession.idx++;
+  if (examSession.idx < examSession.questions.length) {
+    renderExamStep();
+  } else {
+    finishExamSession();
+  }
+}
+
+function finishExamSession() {
+  clearInterval(examTimerInterval);
+  document.getElementById("examActiveCard").classList.add("hidden");
+  document.getElementById("examResultCard").classList.remove("hidden");
+
+  const totalScore = examSession.results.reduce((acc, r) => acc + r.score, 0);
+  const maxScore = examSession.results.length * 2;
+  const percent = Math.round((totalScore / maxScore) * 100);
+
+  document.getElementById("examScoreSummary").textContent =
+    `Điểm tự đánh giá: ${totalScore}/${maxScore} điểm (${percent}%)`;
+
+  document.getElementById("examResultBreakdown").innerHTML = examSession.results.map((r, i) => {
+    const label = r.score === 2 ? "🟢 Tốt (2đ)" : r.score === 1 ? "🟠 Tạm ổn (1đ)" : "🔴 Chưa đạt (0đ)";
+    return `
+      <div style="padding:12px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;gap:12px;align-items:center;">
+        <div>
+          <strong>Câu ${i + 1}:</strong> ${escapeHtml(r.q.question)}
+          <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(r.q.chapter)}</div>
+        </div>
+        <span style="white-space:nowrap;font-weight:600;font-size:13px;">${label}</span>
+      </div>
+    `;
+  }).join("");
+
+  // Lưu lịch sử
+  appState.examHistory.unshift({
+    deckName: getActiveDeck().name,
+    date: new Date().toLocaleString("vi-VN"),
+    count: examSession.results.length,
+    score: totalScore,
+    maxScore,
+    percent
+  });
+  saveState();
+}
+
+function resetExamUI() {
+  clearInterval(examTimerInterval);
+  document.getElementById("examActiveCard").classList.add("hidden");
+  document.getElementById("examResultCard").classList.add("hidden");
+  document.getElementById("examSetupCard").classList.remove("hidden");
+}
+
+/* =========================================================================
+   7. LUYỆN CÂU HỎI KHÓ THEO NHÓM
+   ========================================================================= */
+function renderHardSection(selectedDiff = "all") {
+  const deck = getActiveDeck();
+  const counts = { basic: 0, deep: 0, confuse: 0, grill: 0, exact: 0 };
+  deck.questions.forEach(q => { if (counts[q.difficulty] !== undefined) counts[q.difficulty]++; });
+
+  const cardsHtml = Object.entries(DIFF_LABELS).map(([key, info]) => `
+    <div class="card stat-card" style="cursor:pointer;border-width:${selectedDiff === key ? '2px' : '1px'};border-color:${selectedDiff === key ? 'var(--primary)' : 'var(--border)'};"
+         onclick="renderHardSection('${key}')">
+      <span class="badge ${info.cls}">${info.text}</span>
+      <div class="stat-val">${counts[key]}</div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Bấm để lọc nhóm này</div>
+    </div>
+  `).join("");
+
+  document.getElementById("hardCategoryCards").innerHTML = cardsHtml;
+
+  const filtered = deck.questions.filter(q => selectedDiff === "all" ? q.difficulty !== "basic" : q.difficulty === selectedDiff);
+  document.getElementById("hardQuestionList").innerHTML = filtered.map(q => {
+    const info = DIFF_LABELS[q.difficulty] || DIFF_LABELS.basic;
+    return `
+      <div class="card" style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <div>
+            <span class="badge badge-chapter">${escapeHtml(q.chapter)}</span>
+            <span class="badge ${info.cls}" style="margin-left:6px;">${info.text}</span>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="jumpToPractice('${q.id}')">🎙️ Luyện ngay câu này</button>
+        </div>
+        <h4 style="font-size:16px;margin-bottom:8px;">${escapeHtml(q.question)}</h4>
+        <div style="font-size:13px;color:var(--purple);">
+          <strong>Câu hỏi xoáy mẫu:</strong> "${escapeHtml((q.followups && q.followups[0]) || '')}"
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function jumpToPractice(qId) {
+  onlyWeakMode = false;
+  onlyFavMode = false;
+  document.getElementById("pracChapterFilter").value = "all";
+  document.getElementById("pracDiffFilter").value = "all";
+  switchTab("practice");
+  const foundIdx = practicePool.findIndex(q => q.id === qId);
+  if (foundIdx !== -1) {
+    practiceIdx = foundIdx;
+    renderPracticeQuestion();
+  }
+}
+
+/* =========================================================================
+   8. NGÂN HÀNG CÂU HỎI & THÊM/SỬA/XÓA/NHẬP ĐỀ CƯƠNG
+   ========================================================================= */
+function renderBank() {
+  const deck = getActiveDeck();
+  const kw = document.getElementById("bankSearchInput").value.trim().toLowerCase();
+  const chap = document.getElementById("bankChapterFilter").value;
+  const diff = document.getElementById("bankDiffFilter").value;
+
+  const list = deck.questions.filter(q => {
+    if (chap !== "all" && q.chapter !== chap) return false;
+    if (diff !== "all" && q.difficulty !== diff) return false;
+    if (kw) {
+      const hay = (q.question + " " + q.answer + " " + (q.keywords || []).join(" ")).toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+
+  const container = document.getElementById("bankListContainer");
+  if (list.length === 0) {
+    container.innerHTML = `<div class="card">Không tìm thấy câu hỏi nào khớp từ khóa.</div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(q => {
+    const info = DIFF_LABELS[q.difficulty] || DIFF_LABELS.basic;
+    const st = getQMeta(q.id).status;
+    const stText = st === "mastered" ? "🟢 Đã thuộc" : st === "review" ? "🟠 Cần ôn lại" : "🔴 Chưa thuộc";
+    return `
+      <div class="bank-item">
+        <div class="bank-item-top">
+          <div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="badge badge-chapter">${escapeHtml(q.chapter)}</span>
+              <span class="badge ${info.cls}">${info.text}</span>
+              <span style="font-size:12px;font-weight:600;align-self:center;">${stText}</span>
+            </div>
+            <div style="font-weight:600;font-size:15px;">${escapeHtml(q.question)}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button class="btn btn-sm" onclick="openEditQuestionModal('${q.id}')">✏️</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteQuestion('${q.id}')">🗑️</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function openEditQuestionModal(qId = null) {
+  const deck = getActiveDeck();
+  const q = qId ? deck.questions.find(item => item.id === qId) : null;
+
+  document.getElementById("qModalTitle").textContent = q ? "Chỉnh sửa câu hỏi" : "Thêm câu hỏi mới";
+  document.getElementById("editQId").value = q ? q.id : "";
+  document.getElementById("editQChapter").value = q ? q.chapter : (getChapters(deck)[0] || "Chương I");
+  document.getElementById("editQDiff").value = q ? q.difficulty : "basic";
+  document.getElementById("editQText").value = q ? q.question : "";
+  document.getElementById("editQKeywords").value = q ? (q.keywords || []).join(", ") : "";
+  document.getElementById("editQOutline").value = q ? (q.outline || []).join("\n") : "";
+  document.getElementById("editQAnswer").value = q ? q.answer : "";
+  document.getElementById("editQFollowups").value = q ? (q.followups || []).join("\n") : "";
+  document.getElementById("editQMistakes").value = q ? (q.mistakes || []).join("\n") : "";
+
+  document.getElementById("questionModal").classList.add("open");
+}
+
+function saveQuestionFromModal() {
+  const deck = getActiveDeck();
+  const id = document.getElementById("editQId").value;
+  const question = document.getElementById("editQText").value.trim();
+  const answer = document.getElementById("editQAnswer").value.trim();
+
+  if (!question || !answer) {
+    alert("Vui lòng nhập đầy đủ Câu hỏi và Đáp án tham khảo!");
+    return;
+  }
+
+  const obj = {
+    id: id || ("q_" + Date.now()),
+    chapter: document.getElementById("editQChapter").value.trim() || "Chủ đề chung",
+    difficulty: document.getElementById("editQDiff").value,
+    question,
+    keywords: document.getElementById("editQKeywords").value.split(",").map(s => s.trim()).filter(Boolean),
+    outline: document.getElementById("editQOutline").value.split("\n").map(s => s.trim()).filter(Boolean),
+    answer,
+    followups: document.getElementById("editQFollowups").value.split("\n").map(s => s.trim()).filter(Boolean),
+    mistakes: document.getElementById("editQMistakes").value.split("\n").map(s => s.trim()).filter(Boolean)
+  };
+
+  if (id) {
+    const idx = deck.questions.findIndex(item => item.id === id);
+    if (idx !== -1) deck.questions[idx] = obj;
+  } else {
+    deck.questions.push(obj);
+  }
+
+  saveState();
+  populateChapterSelects();
+  renderBank();
+  closeModal("questionModal");
+}
+
+function deleteQuestion(qId) {
+  if (!confirm("Bạn có chắc muốn xóa câu hỏi này không?")) return;
+  const deck = getActiveDeck();
+  deck.questions = deck.questions.filter(q => q.id !== qId);
+  saveState();
+  populateChapterSelects();
+  renderBank();
+}
+
+/* =========================================================================
+   9. BỘ PHÂN TÍCH ĐỀ CƯƠNG TỰ ĐỘNG KHI NHẬP FILE/VĂN BẢN MỚI
+   ========================================================================= */
+function parseRawSyllabus(deckName, rawText) {
+  const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  let currentChapter = "Chương 1. Nội dung trọng tâm";
+  let currentQ = null;
+  const questions = [];
+
+  const chapterRegex = /^(chương|phần|[A-Z]\.|[IVX]+\.)\s+.+/i;
+  const topicRegex = /^(\d+[\.\)]|câu\s*\d+[:\.])\s+.+/i;
+
+  function finalizeQ() {
+    if (!currentQ || !currentQ.bodyLines.length) return;
+    const fullAns = currentQ.bodyLines.join("\n");
+    const outline = currentQ.bodyLines.slice(0, 4).map(s => s.replace(/^[-•+*]\s*/, ""));
+    const keywords = outline
+      .join(" ")
+      .split(/[,.;:()\-]/)
+      .map(s => s.trim())
+      .filter(s => s.length >= 4 && s.length <= 35)
+      .slice(0, 6);
+
+    const isCompare = /phân biệt|so sánh|khác nhau/i.test(currentQ.title);
+    const isMechanism = /cơ chế|quá trình|nguyên lý|vai trò/i.test(currentQ.title);
+
+    questions.push({
+      id: "imp_" + Date.now() + "_" + questions.length,
+      chapter: currentChapter,
+      difficulty: isCompare ? "confuse" : isMechanism ? "deep" : "basic",
+      question: currentQ.title.endsWith("?") ? currentQ.title : `Trình bày nội dung và ý chính về: ${currentQ.title}?`,
+      keywords: keywords.length ? keywords : ["Khái niệm cốt lõi", "Đặc điểm chính", "Ý nghĩa"],
+      outline,
+      answer: fullAns,
+      followups: [
+        `Giải thích rõ hơn bản chất hoặc cơ chế của vấn đề "${currentQ.title}"?`,
+        `Nêu một ví dụ thực tiễn minh họa cho nội dung này?`
+      ],
+      mistakes: ["Nêu thiếu các ý phân loại chính trong đề cương."]
+    });
+  }
+
+  for (const line of lines) {
+    if (chapterRegex.test(line) && line.length < 110) {
+      finalizeQ();
+      currentQ = null;
+      currentChapter = line;
+    } else if (topicRegex.test(line) || (line.endsWith("?") && line.length < 180)) {
+      finalizeQ();
+      currentQ = { title: line, bodyLines: [] };
+    } else {
+      if (!currentQ) {
+        currentQ = { title: line.slice(0, 120), bodyLines: [] };
+      } else {
+        currentQ.bodyLines.push(line);
+      }
+    }
+  }
+  finalizeQ();
+
+  if (questions.length === 0) return null;
+  return {
+    id: "deck_" + Date.now(),
+    name: deckName || "Đề cương mới nhập",
+    questions
+  };
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/* =========================================================================
+   10. GẮN SỰ KIỆN KHỞI TẠO
+   ========================================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  applyTheme();
+  renderDeckSelector();
+  populateChapterSelects();
+  renderDashboard();
+
+  // Navigation
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  // Mobile sidebar
+  document.getElementById("menuToggle").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.add("open");
+    document.getElementById("sidebarOverlay").classList.add("show");
+  });
+  document.getElementById("sidebarOverlay").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.remove("open");
+    document.getElementById("sidebarOverlay").classList.remove("show");
+  });
+
+  // Theme
+  document.getElementById("themeToggle").addEventListener("click", toggleTheme);
+  document.getElementById("themeToggleMobile").addEventListener("click", toggleTheme);
+
+  // Switch Deck
+  document.getElementById("deckSelector").addEventListener("change", (e) => {
+    appState.activeDeckId = e.target.value;
+    saveState();
+    populateChapterSelects();
+    renderDashboard();
+  });
+
+  // Practice controls
+  document.getElementById("pracChapterFilter").addEventListener("change", () => { buildPracticePool(); renderPracticeQuestion(); });
+  document.getElementById("pracDiffFilter").addEventListener("change", () => { buildPracticePool(); renderPracticeQuestion(); });
+
+  document.getElementById("shufflePracticeBtn").addEventListener("click", () => {
+    for (let i = practicePool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [practicePool[i], practicePool[j]] = [practicePool[j], practicePool[i]];
+    }
+    practiceIdx = 0;
+    renderPracticeQuestion();
+  });
+
+  document.getElementById("onlyWeakBtn").addEventListener("click", (e) => {
+    onlyWeakMode = !onlyWeakMode;
+    e.target.classList.toggle("btn-warning", onlyWeakMode);
+    buildPracticePool();
+    renderPracticeQuestion();
+  });
+
+  document.getElementById("onlyFavBtn").addEventListener("click", (e) => {
+    onlyFavMode = !onlyFavMode;
+    e.target.classList.toggle("btn-primary", onlyFavMode);
+    buildPracticePool();
+    renderPracticeQuestion();
+  });
+
+  document.getElementById("toggleKeywordsBtn").addEventListener("click", () => {
+    document.getElementById("pracKeywordsBox").classList.toggle("hidden");
+  });
+  document.getElementById("toggleOutlineBtn").addEventListener("click", () => {
+    document.getElementById("pracOutlineBox").classList.toggle("hidden");
+  });
+  document.getElementById("toggleAnswerBtn").addEventListener("click", () => {
+    document.getElementById("pracAnswerBox").classList.toggle("hidden");
+  });
+  document.getElementById("toggleFollowupBtn").addEventListener("click", () => {
+    document.getElementById("pracFollowupBox").classList.toggle("hidden");
+  });
+
+  document.getElementById("pracFavBtn").addEventListener("click", () => {
+    if (!practicePool.length) return;
+    const q = practicePool[practiceIdx];
+    const meta = getQMeta(q.id);
+    meta.fav = !meta.fav;
+    saveState();
+    renderPracticeQuestion();
+  });
+
+  document.querySelectorAll("#practiceCard [data-status]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (!practicePool.length) return;
+      const q = practicePool[practiceIdx];
+      getQMeta(q.id).status = btn.dataset.status;
+      saveState();
+      renderPracticeQuestion();
+    });
+  });
+
+  document.getElementById("prevQBtn").addEventListener("click", () => {
+    if (!practicePool.length) return;
+    practiceIdx = (practiceIdx - 1 + practicePool.length) % practicePool.length;
+    renderPracticeQuestion();
+  });
+  document.getElementById("nextQBtn").addEventListener("click", () => {
+    if (!practicePool.length) return;
+    practiceIdx = (practiceIdx + 1) % practicePool.length;
+    renderPracticeQuestion();
+  });
+
+  // Exam simulator
+  document.getElementById("startExamBtn").addEventListener("click", startExam);
+  document.getElementById("examHintBtn").addEventListener("click", () => {
+    document.getElementById("examHintBox").classList.remove("hidden");
+  });
+  document.getElementById("finishAnswerBtn").addEventListener("click", revealExamAnswer);
+  document.getElementById("retryWeakExamBtn").addEventListener("click", () => {
+    const weakQs = examSession.results.filter(r => r.score < 2).map(r => r.q);
+    if (weakQs.length === 0) {
+      alert("Bạn đã đạt điểm tối đa tất cả các câu trong lượt thi này!");
+      return;
+    }
+    examSession.questions = weakQs;
+    examSession.idx = 0;
+    examSession.results = [];
+    document.getElementById("examResultCard").classList.add("hidden");
+    document.getElementById("examActiveCard").classList.remove("hidden");
+    renderExamStep();
+  });
+
+  // Bank & Modals
+  document.getElementById("bankSearchInput").addEventListener("input", renderBank);
+  document.getElementById("bankChapterFilter").addEventListener("change", renderBank);
+  document.getElementById("bankDiffFilter").addEventListener("change", renderBank);
+  document.getElementById("openAddQModalBtn").addEventListener("click", () => openEditQuestionModal(null));
+  document.getElementById("saveQuestionBtn").addEventListener("click", saveQuestionFromModal);
+
+  document.getElementById("openImportModalBtn").addEventListener("click", () => {
+    document.getElementById("importModal").classList.add("open");
+  });
+  document.getElementById("openImportModalBtn2").addEventListener("click", () => {
+    document.getElementById("importModal").classList.add("open");
+  });
+
+  document.getElementById("syllabusFileInput").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    if (!document.getElementById("newDeckName").value) {
+      document.getElementById("newDeckName").value = file.name.replace(/\.[^.]+$/, "");
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      document.getElementById("syllabusRawText").value = ev.target.result;
+    };
+    reader.readAsText(file, "UTF-8");
+  });
+
+  document.getElementById("processSyllabusBtn").addEventListener("click", () => {
+    const name = document.getElementById("newDeckName").value.trim() || "Đề cương mới";
+    const raw = document.getElementById("syllabusRawText").value.trim();
+    if (!raw) {
+      alert("Vui lòng chọn file hoặc dán nội dung đề cương!");
+      return;
+    }
+
+    // Nếu người dùng nhập file JSON đã xuất từ app
+    try {
+      const parsedJson = JSON.parse(raw);
+      if (parsedJson && Array.isArray(parsedJson.questions)) {
+        const importedDeck = {
+          id: "deck_" + Date.now(),
+          name: parsedJson.name || name,
+          questions: parsedJson.questions
+        };
+        appState.decks.push(importedDeck);
+        appState.activeDeckId = importedDeck.id;
+        saveState();
+        renderDeckSelector();
+        populateChapterSelects();
+        closeModal("importModal");
+        switchTab("practice");
+        return;
+      }
+    } catch (e) {}
+
+    const newDeck = parseRawSyllabus(name, raw);
+    if (!newDeck) {
+      alert("Không tách được câu hỏi từ văn bản. Hãy chia các mục theo dạng 'I. Tên chương' và '1. Tên câu hỏi'.");
+      return;
+    }
+
+    appState.decks.push(newDeck);
+    appState.activeDeckId = newDeck.id;
+    saveState();
+    renderDeckSelector();
+    populateChapterSelects();
+    closeModal("importModal");
+    switchTab("practice");
+    alert(`Đã tạo thành công bộ đề "${newDeck.name}" với ${newDeck.questions.length} câu hỏi vấn đáp!`);
+  });
+
+  // Export / Import Backup
+  document.getElementById("exportDataBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `oralmaster-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("importBackupInput").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const imported = JSON.parse(ev.target.result);
+        if (imported && Array.isArray(imported.decks)) {
+          appState = imported;
+          saveState();
+          applyTheme();
+          renderDeckSelector();
+          populateChapterSelects();
+          renderDashboard();
+          alert("Khôi phục dữ liệu học tập thành công!");
+        }
+      } catch (err) {
+        alert("File sao lưu không hợp lệ.");
+      }
+    };
+    reader.readAsText(file, "UTF-8");
+  });
+});
+</script>
+</body>
+</html>
